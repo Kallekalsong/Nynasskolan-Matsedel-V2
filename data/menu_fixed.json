@@ -1,0 +1,132 @@
+{
+  "weeks": [
+    {
+      "year": "2027",
+      "week": "45",
+      "days": [
+        {
+          "date": "2027-11-08",
+          "meals": {
+            "mandag": {
+              "type": "porsion",
+              "mealType": "mat",
+              "portionText": "Kalfschnitzel med potatismos och sparris"
+            },
+            "tisdag": {
+              "type": "sallad",
+              "mealType": "salat",
+              "portionText": "Grillad fisk med salladsblandning och citronvinaigrette"
+            },
+            "onsdag": {
+              "type": "mat",
+              "mealType": "porsion",
+              "portionText": "Hönsryggtäcke med äggpudding och potatis"
+            },
+            "torsdag": {
+              "type": "sallad",
+              "mealType": "salat",
+              "portionText": "Köttfärsskörd med potatismos och syltade grönsaker"
+            },
+            "fredag": {
+              "type": "mat",
+              "mealType": "porsion",
+              "portionText": "Fiskfilé med risgratänger och ugnsmix"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "year": "2027",
+      "week": "46",
+      "days": [
+        {
+          "date": "2027-11-09",
+          "meals": {
+            "mandag": {
+              "type": "porsion",
+              "mealType": "mat",
+              "portionText": "Fläskfilé med potatis och gräddsofflig"
+            },
+            "tisdag": {
+              "type": "sallad",
+              "mealType": "salat",
+              "portionText": "Påläggssallad med brödost och gurka"
+            },
+            "onsdag": {
+              "type": "mat",
+              "mealType": "porsion",
+              "portionText": "Grislår med potatis och grönsakspyre"
+            },
+            "torsdag": {
+              "type": "sallad",
+              "mealType": "salat",
+              "portionText": "Kalvmag med salladsblandning och kikärtssoppa"
+            },
+            "fredag": {
+              "type": "mat",
+              "mealType": "porsion",
+              "portionText": "Köttbullar med potatismos och surkål"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "year": "2026",
+      "week": "49",
+      "days": [
+        {
+          "date": "2026-11-30",
+          "meals": {
+            "mandag": {
+              "type": "porsion",
+              "mealType": "mat",
+              "portionText": "Quorn Tikka masala serveras med ris eller Tikka masala serveras med ris"
+            }
+          }
+        },
+        {
+          "date": "2026-12-01",
+          "meals": {
+            "tisdag": {
+              "type": "sallad",
+              "mealType": "salat",
+              "portionText": "Potatisbullar med linsfräs och lingonsylt eller Potatisbullar med keso och lingonsylt"
+            }
+          }
+        },
+        {
+          "date": "2026-12-02",
+          "meals": {
+            "onsdag": {
+              "type": "porsion",
+              "mealType": "mat",
+              "portionText": "Tomat- och linssås med pasta eller Köttfärssås med pasta"
+            }
+          }
+        },
+        {
+          "date": "2026-12-03",
+          "meals": {
+            "torsdag": {
+              "type": "porsion",
+              "mealType": "mat",
+              "portionText": "Tacofärsgratäng med potatis, mild salsacrème eller Kökets pankopanerade fisk med remouladsås och kokt potatis"
+            }
+          }
+        },
+        {
+          "date": "2026-12-04",
+          "meals": {
+            "fredag": {
+              "type": "porsion",
+              "mealType": "mat",
+              "portionText": "Vitlöksdoftande beanflakes med kall bearnaise och rostad potatis eller Vitlökskyckling med kall bearnaise och rostad potatis"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

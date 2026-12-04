@@ -1,0 +1,24 @@
+{
+  "name": "nynasskolan-matsedel-v2",
+  "version": "1.0.0",
+  "description": "Nynässkolan Meal Planner V2",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "catering",
+    "menu",
+    "school"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "puppeteer": "^24.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "playwright": "^1.65.2"
+  }
+}

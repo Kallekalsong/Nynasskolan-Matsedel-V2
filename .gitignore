@@ -1,0 +1,15 @@
+node_modules/
+npm-debug.log*
+package-lock.json
+data/*.json
+# Exception: Production menu data
+data/menu_fixed.json
+test-results/
+.vscode/
+.idea/
+.DS_Store
+*.pyc
+__pycache__/
+.env
+*.log
+backup*/

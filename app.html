@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nynässkolan Matsedel V2</title>
+    <meta name="description" content="Veckomeny för Nynässkolan - Skolmaten integration">
+    
+    <!-- External stylesheet with green brand color (#176b4a) -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Inline overrides for specific elements and modals -->
+    <style>
+        /* Mobile-optimized header layout */
+        @media (max-width: 768px) {
+            .app-header { 
+                flex-direction: column; 
+                gap: 0.75rem; 
+                text-align: center;
+            }
+            
+            .header-tools {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .settings-btn, .week-toggle {
+                padding: 0.6rem 1rem;
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Modal styles - keep inline for dialog elements */
+        #settings-panel, #contact-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(23, 59, 46, 0.5);
+            z-index: 100;
+        }
+
+        .settings-content {
+            background: var(--c-primary-bg);
+            margin: 2rem auto;
+            padding: 2rem;
+            border-radius: var(--radius-xl);
+            max-width: 500px;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .contact-content {
+            background: var(--c-primary-bg);
+            margin: 2rem auto;
+            padding: 2rem;
+            border-radius: var(--radius-xl);
+            max-width: 500px;
+            box-shadow: var(--shadow-xl);
+        }
+
+        #contact-modal[open] { display: block; }
+    </style>
+</head>
+<body>
+    <div class="app-header">
+        <div class="header-left">
+            <h1>Nynässkolan Matsedel V2</h1>
+        </div>
+        <div class="header-tools">
+            <button class="settings-btn" onclick="toggleSettings()" aria-label="Inställningar">⚙️ Inställningar</button>
+            <button class="settings-btn" onclick="toggleContact()">📧</button>
+        </div>
+    </div>
+
+    <main class="main-container">
+        <section id="menu" class="menu-section">
+            <div class="week-controls">
+                <label for="week-select">Vecka: 
+                    <select id="week-select" class="week-select">
+                        <option value="">Laddar veckor...</option>
+                    </select>
+                </label>
+                <span id="loading-indicator" style="color: var(--c-text-light)">-</span>
+            </div>
+
+            <div id="menu-grid" class="menu-grid">
+                <div class="loading-state">Laddar matdata från Skolmaten...</div>
+            </div>
+
+            <section id="bus-section" class="bus-section" style="display:none;">
+                <h2>🚌 Busstider Måndag-Fredag</h2>
+                <div class="bus-times" id="bus-grid"></div>
+                <button class="print-btn" onclick="window.print()">Skriv ut veckomeny</button>
+            </section>
+        </section>
+
+        <section id="vader" class="weather-card">
+            <h3>🌤️ Väder Gävle</h3>
+            <div id="weather-loading" style="margin-top: 1rem;">Laddar väder...</div>
+            <div id="weather-display" style="display:none;">
+                <div class="weather-temp"><span id="current-temp">-</span>°C</div>
+                <div id="weather-conditions" style="margin-top: 0.5rem;">-</div>
+                <p><small>Vindhastighet: <span id="wind-speed">-</span> km/h</small></p>
+                <button onclick="updateWeather()" style="margin-top: 1rem; padding: 0.5rem 1rem; cursor: pointer;">Uppdatera väder</button>
+            </div>
+        </section>
+
+        <section id="kalender" class="calendar-section">
+            <h3>📅 Skolkalender 2027</h3>
+            <nav class="calendar-nav">
+                <button onclick="changeCalendar(-1)">&larr; Förra</button>
+                <span id="calendar-month-year"></span>
+                <button onclick="changeCalendar(1)">Nästa &rarr;</button>
+            </nav>
+            <div id="calendar-grid" class="calendar-grid">
+                <!-- Calendar days injected by JS -->
+            </div>
+        </section>
+
+        <footer id="kontakt" style="text-align: center; padding: 2rem; color: var(--c-text-light);">
+            <h3>Kontakt</h3>
+            <p><strong>Matsalen:</strong> Nynässkolan, Gävle</p>
+            <p><strong>Hemsida:</strong> <a href="https://www.nynasskolan.se">www.nynasskolan.se</a></p>
+            <p><strong>E-post:</strong> info@nynasskolan.se</p>
+        </footer>
+
+        <section id="installningar" class="menu-section" style="margin-top: 2rem;">
+            <h3>⚙️ Inställningar</h3>
+            <div class="setting-row">
+                <span>Mörkt läge</span>
+                <input type="checkbox" id="dark-mode-toggle" onchange="toggleDarkMode()">
+            </div>
+            <div class="setting-row">
+                <span>Fontstorlek: <select id="font-size-select"><option value="normal">Normal</option><option value="large">Stor</option></select></span>
+            </div>
+            <button onclick="resetSettings()" style="margin-top: 1rem; padding: 0.5rem 1rem;">Återställ alla inställningar</button>
+        </section>
+    </main>
+
+    <!-- Settings Panel -->
+    <dialog id="settings-panel">
+        <div class="settings-content">
+            <h3>⚙️ Inställningar</h3>
+            <div class="setting-row">
+                <span>Mörkt läge</span>
+                <input type="checkbox" id="dark-mode-check" onchange="updateDarkMode(this.checked)">
+            </div>
+            <div class="setting-row">
+                <span>Fontstorlek:</span>
+                <select id="font-size-check" onchange="updateFontSize(this.value)">
+                    <option value="normal">Normal</option>
+                    <option value="large">Stor</option>
+                </select>
+            </div>
+            <button onclick="toggleSettings()" style="margin-top: 1rem;">Stäng</button>
+        </div>
+    </dialog>
+
+    <!-- Contact Modal -->
+    <dialog id="contact-modal">
+        <div class="contact-content">
+            <h3>📧 Kontakt</h3>
+            <p><strong>Matsalen:</strong> Nynässkolan, Gävle</p>
+            <p><strong>Hemsida:</strong> https://www.nynasskolan.se</p>
+            <p><strong>E-post:</strong> info@nynasskolan.se</p>
+            <button onclick="toggleContact()" style="margin-top: 1rem;">Stäng</button>
+        </div>
+    </dialog>
+
+    <script src="app.js"></script>
+</body>
+</html>
