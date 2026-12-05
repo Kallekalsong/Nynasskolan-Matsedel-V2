@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Veckomeny för Nynässkolan - Se vad som serveras på matsalen varje vecka">
+    <title>Nynässkolan Matsedel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-content">
+            <h1 class="school-name">Nynässkolan Matsedel</h1>
+            <nav class="main-nav" aria-label="Huvudmeny">
+                <a href="#menu" class="nav-link">Meny</a>
+                <a href="#kalender" class="nav-link">Kalender</a>
+                <a href="#vader" class="nav-link">Väder</a>
+                <a href="#kontakt" class="nav-link">Kontakt</a>
+            </nav>
+            <div class="header-actions">
+                <button id="settings-btn" class="icon-button" aria-label="Inställningar">
+                    ⚙️
+                </button>
+                <button id="fullscreen-btn" class="icon-button" aria-label="Fullskärm">
+                    ◻️
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Menu Section -->
+        <section id="menu" class="section menu-section">
+            <div class="section-header">
+                <h2>Veckomeny</h2>
+                <div class="week-controls">
+                    <button id="prev-week" class="week-nav-btn" aria-label="Förra veckan">&larr; Förra</button>
+                    <select id="week-select" class="week-select" aria-label="Vecka"></select>
+                    <button id="next-week" class="week-nav-btn" aria-label="Nästa vecka">Nästa &rarr;</button>
+                </div>
+            </div>
+            
+            <div id="bus-info" class="bus-info-section">
+                <h3>Bussning</h3>
+                <div id="bus-times" class="bus-times"></div>
+            </div>
+
+            <div id="menu-grid" class="menu-grid" aria-label="Matselsmeny">
+                <!-- Menu items will be rendered here -->
+            </div>
+
+            <button id="print-menu" class="print-btn">Skriv ut veckomeny</button>
+        </section>
+
+        <!-- Weather Section -->
+        <section id="vader" class="section weather-section">
+            <div class="weather-card">
+                <h3>Väder Gävle</h3>
+                <div id="weather-content" class="weather-content">
+                    <p>Laddar väder...</p>
+                </div>
+                <button id="refresh-weather" class="refresh-btn">Uppdatera väder</button>
+            </div>
+        </section>
+
+        <!-- Calendar Section -->
+        <section id="kalender" class="section calendar-section">
+            <div class="calendar-header">
+                <h2>Skolkalender 2027</h2>
+                <div class="calendar-controls">
+                    <button id="prev-month" class="month-nav-btn">&larr;</button>
+                    <span id="current-month-year" class="current-month-year"></span>
+                    <button id="next-month" class="month-nav-btn">&rarr;</button>
+                </div>
+            </div>
+            <div id="calendar-grid" class="calendar-grid"></div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="kontakt" class="section contact-section">
+            <h2>Kontakt</h2>
+            <div class="contact-info">
+                <p><strong>Matsalen:</strong> Nynässkolan, Gävle</p>
+                <p><strong>Hemsida:</strong> https://www.nynasskolan.se</p>
+                <p><strong>E-post:</strong> info@nynasskolan.se</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Settings Modal -->
+    <dialog id="settings-modal" class="settings-modal">
+        <form method="dialog">
+            <div class="settings-content">
+                <h2>Inställningar</h2>
+                
+                <div class="setting-item">
+                    <label for="dark-mode-toggle">Mörkt läge</label>
+                    <input type="checkbox" id="dark-mode-toggle">
+                </div>
+
+                <div class="setting-item">
+                    <label for="font-size-slider">Fontstorlek: <span id="font-size-value">Medium</span></label>
+                    <input type="range" id="font-size-slider" min="12" max="20" value="16">
+                </div>
+
+                <div class="setting-item">
+                    <label>Återställ alla inställningar</label>
+                    <button type="button" id="reset-settings" class="danger-btn">Radera inställningar</button>
+                </div>
+
+                <p class="settings-footer">Inställningarna sparas automatiskt i din webbläsare.</p>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Print Styles -->
+    <style id="print-styles" media="print">
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap');
+        
+        body { 
+            background: white; 
+            color: #000; 
+            font-family: 'DM Sans', sans-serif; 
+        }
+        
+        .hidden-print, .weather-section, .calendar-section, .contact-section, .header-actions, .settings-modal, 
+        .week-controls, #print-menu { display: none !important; }
+        
+        .site-header { position: static; }
+        .main-content { padding: 0; }
+        
+        #menu-grid { margin-top: 20px; }
+        
+        .print-container { max-width: none; }
+        
+        h1, h2 { page-break-after: avoid; }
+    </style>
+
+    <!-- Application Scripts -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>

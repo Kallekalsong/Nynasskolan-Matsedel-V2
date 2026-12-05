@@ -1,15 +1,30 @@
+# Dependencies
 node_modules/
 npm-debug.log*
 package-lock.json
+
+# Production data only
 data/*.json
-# Exception: Production menu data
+# Exception: Production menu data (required for build)
 data/menu_fixed.json
+
+# Test results and screenshots
 test-results/
+screenshots/
+*.png  # Exclude debug screenshots (keep production if needed)
+
+# IDE / Editors
 .vscode/
 .idea/
 .DS_Store
+
+# Python cache
 *.pyc
 __pycache__/
+
+# Environment files
 .env
+*.env.*
+
+# Logs
 *.log
-backup*/

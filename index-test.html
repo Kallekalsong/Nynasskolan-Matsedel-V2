@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week Test</title>
+</head>
+<body style="font-family: sans-serif; padding: 20px;">
+    <h1>Week Number Test</h1>
+    
+    <div id="output"></div>
+
+    <script>
+        // Test the week calculation
+        const today = new Date();
+        console.log('Current date object:', today);
+        console.log('UTC components - Year:', today.getUTCFullYear(), 'Month:', today.getUTCMonth(), 'Day:', today.getUTCDate());
+        console.log('LocaleDateString:', today.toLocaleDateString('sv-SE', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }));
+        
+        // Get first day of year
+        const jan1 = new Date(today.getFullYear(), 0, 1);
+        console.log('Jan 1:', jan1);
+        console.log('Days since Jan 1:', Math.floor((today - jan1) / (1000 * 60 * 60 * 24)));
+        
+        // Calculate ISO week number (Thursday-based approach from server)
+        function getServerWeek(date) {
+            const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+            const dayNum = d.getUTCDay() || 7;
+            d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+            const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+            const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+            return { year: d.getUTCFullYear(), week: weekNo };
+        }
+        
+        console.log('Server week calculation:', getServerWeek(today));
+        
+        // Test frontend getWeek function
+        function getFrontendWeek(date) {
+            const d = new Date(date);
+            d.setHours(0, 0, 0, 0);
+            d.setDate(d.getDate() + 3 - (d.getDay() || 7));
+            const yearStart = new Date(d.getFullYear(), 0, 1);
+            const weekNum = Math.ceil(((d - yearStart) / 86400000 + 6) / 7);
+            return {
+                year: d.getFullYear().toString(),
+                week: weekNum.toString()
+            };
+        }
+        
+        console.log('Frontend week calculation:', getFrontendWeek(today));
+        
+        // Calculate Monday of current week
+        const day = today.getDay();
+        const diff = today.getDate() - day + (day === 0 ? -6 : 1);
+        const monday = new Date(today.setDate(diff));
+        console.log('Monday of this week:', monday.toISOString().slice(0, 10));
+        
+        // Display results
+        const output = document.getElementById('output');
+        output.innerHTML = `
+            <h2>Current Date: ${today.toLocaleDateString('sv-SE', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</h2>
+            <p><strong>Server calculation:</strong> Week ${getServerWeek(today).week} of ${getServerWeek(today).year}</p>
+            <p><strong>Frontend calculation:</strong> Week ${getFrontendWeek(today).week} of ${getFrontendWeek(today).year}</p>
+            <p><strong>Monday of week:</strong> ${monday.toISOString().slice(0, 10)}</p>
+        `;
+        
+        // Fetch and display menu data
+        fetch('http://localhost:3001/data/data.json')
+            .then(res => res.json())
+            .then(data => {
+                const weeks = data.weeks || (Array.isArray(data) ? data : []);
+                console.log('Found', weeks.length, 'weeks in API');
+                
+                // Check for week 49 in 2026
+                const week49 = weeks.find(w => w.year === 2026 && w.week === 49);
+                console.log('Week 2026/49 found?', !!week49);
+                
+                if (week49) {
+                    output.innerHTML += `
+                        <h3>Week 2026/49 in API:</h3>
+                        <pre>${JSON.stringify(week49, null, 2).substring(0, 500)}</pre>
+                    `;
+                }
+            })
+            .catch(err => {
+                console.error('Fetch error:', err);
+                output.innerHTML += `<p style="color:red;">Error fetching data: ${err.message}</p>`;
+            });
+    </script>
+</body>
+</html>

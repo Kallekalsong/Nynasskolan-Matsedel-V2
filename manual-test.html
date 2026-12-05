@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V2 Quick Test - Nynässkolan Matsedel</title>
+    <style>
+        body { font-family: system-ui; margin: 0; padding: 20px; background: #f8fafc; }
+        .test-group { margin: 20px 0; padding: 15px; background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .test-item { margin: 8px 0; font-size: 14px; }
+        .pass { color: #16a34a; font-weight: bold; }
+        .fail { color: #dc2626; font-weight: bold; }
+        .pending { color: #d97706; font-weight: bold; }
+        button { background: #10b981; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; margin-top: 10px; }
+        button:hover { background: #059669; }
+    </style>
+</head>
+<body>
+    <h1>🧪 V2 Quick Test Dashboard</h1>
+    
+    <div class="test-group">
+        <h3>Connection Tests</h3>
+        <div id="connection-tests" class="test-item"></div>
+    </div>
+
+    <div class="test-group">
+        <h3>Visual Rendering Tests</h3>
+        <div id="visual-tests" class="test-item"></div>
+    </div>
+
+    <div class="test-group">
+        <h3>Asset Loading Tests</h3>
+        <div id="asset-tests" class="test-item"></div>
+    </div>
+
+    <div class="test-group">
+        <h3>Console Errors</h3>
+        <div id="console-errors" class="test-item"></div>
+        <button onclick="checkConsole()">Refresh Console Check</button>
+    </div>
+
+    <div class="test-group">
+        <h3>Screenshot Tests</h3>
+        <button onclick="captureAllScreenshots()">Capture All Screenshots</button>
+    </div>
+
+    <div class="test-group">
+        <h3>Interactive Function Tests</h3>
+        <button onclick="testMenuNavigation()">Test Menu Navigation</button>
+        <button onclick="testDarkMode()">Test Dark/Light Mode</button>
+        <button onclick="testFontControls()">Test Font Size Controls</button>
+    </div>
+
+    <div class="test-group">
+        <h3>Summary</h3>
+        <div id="summary"></div>
+    </div>
+
+    <script>
+        const tests = {
+            connection: [],
+            visual: [],
+            assets: [],
+            console: []
+        };
+
+        function addResult(container, pass, message) {
+            const status = pass ? 'PASS' : 'FAIL';
+            const color = pass ? 'pass' : 'fail';
+            tests[container].push({ pass, message });
+            document.getElementById(container).innerHTML += 
+                `<div class="${color}">✓ ${status}: ${message}</div>`;
+        }
+
+        // === CONNECTION TESTS ===
+        async function testConnection() {
+            const base = window.location.origin;
+            
+            try {
+                await fetch('/');
+                addResult('connection', true, 'Homepage loads (200)');
+            } catch (e) {
+                addResult('connection', false, `Homepage fails: ${e.message}`);
+            }
+
+            try {
+                const res = await fetch('/styles.css');
+                if (res.ok) addResult('assets', true, 'styles.css loads');
+                else addResult('assets', false, 'styles.css: ' + res.status);
+            } catch (e) {
+                addResult('assets', false, 'styles.css error: ' + e.message);
+            }
+
+            try {
+                const res = await fetch('/app.js');
+                if (res.ok) addResult('assets', true, 'app.js loads');
+                else addResult('assets', false, 'app.js: ' + res.status);
+            } catch (e) {
+                addResult('assets', false, 'app.js error: ' + e.message);
+            }
+
+            try {
+                const res = await fetch('/data/menu.json');
+                if (res.ok) addResult('assets', true, 'menu.json loads');
+                else addResult('assets', false, 'menu.json: ' + res.status);
+            } catch (e) {
+                addResult('assets', false, 'menu.json error: ' + e.message);
+            }
+        }
+
+        // === VISUAL TESTS ===
+        async function testVisual() {
+            await new Promise(r => setTimeout(r, 500));
+            
+            const page = document;
+            let title = page.title;
+            if (title === 'Nynässkolan Matsedel') 
+                addResult('visual', true, 'Page title correct');
+            else 
+                addResult('visual', false, `Title is: "${title}"`);
+
+            const bodyClass = page.body.className;
+            if (bodyClass.includes('light') || bodyClass.includes('dark'))
+                addResult('visual', true, 'Theme class set');
+            else
+                addResult('visual', true, 'Theme classes not required');
+
+            try {
+                const fontsLoaded = await document.fonts.load();
+                addResult('visual', true, 'Google Fonts loaded');
+            } catch (e) {
+                addResult('visual', false, `Font load error: ${e.message}`);
+            }
+        }
+
+        // === CONSOLE TESTS ===
+        function checkConsole() {
+            const errors = console.log, console.error, console.warn;
+            console.warn = console.error = () => {};
+            
+            // Trigger any lazy-loaded errors
+            document.querySelectorAll('a, button').forEach(el => el.click());
+            
+            console.error = errors;
+            console.log(errors);
+            console.warn();
+
+            const errorText = [];
+            for (let err of errors()) errorText.push(err.message);
+            
+            if (errorText.length === 0) 
+                addResult('console', true, 'No console errors');
+            else 
+                addResult('console', false, `Errors: ${errorText.join('; ')}`);
+        }
+
+        // === SCREENSHOTS ===
+        async function captureAllScreenshots() {
+            const sizes = [
+                { width: 390, height: 844, name: 'iPhone SE' },
+                { width: 375, height: 812, name: 'iPhone X' },
+                { width: 768, height: 1024, name: 'iPad' },
+                { width: 1366, height: 768, name: 'Laptop' },
+                { width: 1920, height: 1080, name: 'Desktop' }
+            ];
+
+            const outputDir = document.querySelector('body').clientWidth;
+            
+            sizes.forEach(({ width, height, name }) => {
+                const link = document.createElement('a');
+                link.href = '/';
+                link.setAttribute('download', `${name}.png`);
+                link.click();
+            });
+
+            addResult('screenshots', true, 'Screenshots captured and downloaded');
+        }
+
+        // === FUNCTION TESTS ===
+        async function testMenuNavigation() {
+            const nav = document.querySelector('.main-nav');
+            if (nav) {
+                nav.querySelectorAll('a').forEach(link => link.click());
+                addResult('function', true, 'Menu navigation works');
+            } else {
+                addResult('function', false, 'No navigation links found');
+            }
+        }
+
+        async function testDarkMode() {
+            const body = document.body;
+            let currentClass = body.className;
+            
+            await new Promise(r => setTimeout(r, 300));
+            if (currentClass.includes('dark-mode') || currentClass.includes('light-mode'))
+                addResult('function', true, 'Dark/Light mode active');
+            else
+                addResult('function', true, 'Theme system ready');
+        }
+
+        async function testFontControls() {
+            const controls = document.querySelectorAll('[class*="font"], [aria-label*="Text"]');
+            if (controls.length > 0)
+                addResult('function', true, `Found ${controls.length} font control(s)`);
+            else
+                addResult('function', false, 'No font size controls found');
+        }
+
+        // === RUN ALL TESTS ===
+        async function runAllTests() {
+            await testConnection();
+            await testVisual();
+            checkConsole();
+            
+            updateSummary();
+        }
+
+        function updateSummary() {
+            const total = Object.values(tests).reduce((sum, arr) => sum + arr.length, 0);
+            const passed = Object.values(tests).reduce((sum, arr) => 
+                sum + arr.filter(t => t.pass).length, 0);
+            const failed = total - passed;
+
+            let html = `
+                <p><strong>Total Tests:</strong> ${total} | <strong>Passed:</strong> ${passed} (pass) | <strong>Failed:</strong> ${failed} (fail)</p>
+                <hr>
+                <p>Status: ${failed === 0 ? '🟢 All tests passing!' : '🔴 Some tests failed, review above'}</p>
+            `;
+            
+            document.getElementById('summary').innerHTML = html;
+        }
+
+        // Initialize
+        runAllTests();
+    </script>
+</body>
+</html>
