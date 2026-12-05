@@ -1,0 +1,5 @@
+[route]
+  base = '/'
+
+[browser]
+  cmdargs = ""
