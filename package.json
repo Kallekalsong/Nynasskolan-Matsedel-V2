@@ -1,0 +1,15 @@
+{
+  "name": "nynasskolan-matsedel-v2",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Responsiv och tillgänglig matsedel för Nynässkolan",
+  "scripts": {
+    "start": "python -m http.server 3001",
+    "test": "node --check app.js && python -m unittest discover -s tests -v",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@axe-core/playwright": "^4.10.2"
+  }
+}

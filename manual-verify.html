@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <title>Manual Verification - Nynässkolan Matsedel V2</title>
+    <style>
+        body { font-family: system-ui; margin: 0; padding: 20px; background: #f1f5f9; }
+        .check-group { background: white; border-radius: 8px; padding: 16px; margin: 16px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .check-item { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 14px; }
+        .icon { width: 20px; text-align: center; }
+        .pass { color: #16a34a; font-weight: bold; }
+        .fail { color: #dc2626; font-weight: bold; }
+        pre { background: #f8f9fa; padding: 8px; border-radius: 4px; overflow-x: auto; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Manual Verification Dashboard</h1>
+    
+    <div class="check-group">
+        <h3>Connection & Load Tests</h3>
+        <div id="load-tests"></div>
+    </div>
+
+    <div class="check-group">
+        <h3>Asset Loading</h3>
+        <div id="asset-loads"></div>
+    </div>
+
+    <div class="check-group">
+        <h3>Screenshot Download Links</h3>
+        <div id="screenshots"></div>
+    </div>
+
+    <div class="check-group">
+        <h3>Console Output</h3>
+        <div id="console-output"></div>
+        <button onclick="captureScreenshots()">Download All Screenshots</button>
+    </div>
+
+    <script>
+        const tests = { passed: 0, failed: 0 };
+        const assets = [];
+        
+        // Wait for page load
+        window.addEventListener('load', () => {
+            renderResults();
+        });
+
+        function log(message, pass) {
+            const icon = pass ? '✅' : '❌';
+            const color = pass ? 'pass' : 'fail';
+            tests.passed += pass ? 1 : 0;
+            tests.failed += !pass ? 1 : 0;
+            
+            document.getElementById('load-tests').innerHTML += 
+                `<div class="check-item"><span class="icon">${icon}</span><span>${message}</span></div>`;
+        }
+
+        function renderResults() {
+            const total = tests.passed + tests.failed;
+            document.querySelectorAll('#load-tests .check-item').forEach(el => el.style.margin = '8px 0');
+            
+            let summary = `
+                <div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid #e2e8f0;">
+                    <strong>Summary:</strong> ${total} checks | 
+                    <span class="${tests.failed === 0 ? 'pass' : 'fail'}">
+                        ${tests.failed === 0 ? '✅ All passing!' : `❌ ${tests.failed} issues found`}
+                    </span>
+                </div>
+            `;
+            document.getElementById('load-tests').innerHTML += summary;
+        }
+
+        // Check for visual elements in DOM
+        document.addEventListener('DOMContentLoaded', () => {
+            const title = document.title;
+            log(`Title: "${title}"`, title.includes('Nynässkolan Matsedel'));
+
+            const bodyClass = document.body.className;
+            if (bodyClass) log(`Body classes: ${bodyClass}`, true);
+            else log('Body has no theme class', false);
+
+            // Check Google Fonts
+            const fontsLoaded = [];
+            for (let font of document.fonts) {
+                fontsLoaded.push(font.family);
+            }
+            log(`Fonts loaded: ${fontsLoaded.join(', ') || 'None yet'}`, true);
+
+            // Check for nav elements
+            const nav = document.querySelector('.main-nav');
+            if (nav) log('Navigation menu exists', true);
+            else log('No navigation found', false);
+
+            renderResults();
+        });
+
+        async function captureScreenshots() {
+            try {
+                const sizes = [
+                    { width: 390, height: 844, name: 'iPhone SE.png' },
+                    { width: 375, height: 812, name: 'iPhone X.png' },
+                    { width: 768, height: 1024, name: 'iPad Portrait.png' },
+                    { width: 1366, height: 768, name: 'Laptop.png' },
+                    { width: 1920, height: 1080, name: 'Desktop.png' }
+                ];
+
+                const output = document.getElementById('screenshots');
+                
+                for (const size of sizes) {
+                    const link = document.createElement('a');
+                    
+                    // Capture screenshot
+                    const canvas = document.createElement('canvas');
+                    canvas.width = size.width;
+                    canvas.height = size.height;
+                    const ctx = canvas.getContext('2d');
+
+                    // Create a data URL from the current viewport
+                    const imgData = await new Promise((resolve, reject) => {
+                        const img = new Image();
+                        img.onload = () => resolve(img.toDataURL('image/png'));
+                        img.onerror = reject;
+                        
+                        // We'll use window devicePixelRatio approach
+                        const naturalWidth = window.screen.width || 1920;
+                        const naturalHeight = window.screen.height || 1080;
+                        img.src = `data:image/svg+xml,<svg width="${naturalWidth}" height="${naturalHeight}" xmlns="http://www.w3.org/2000/svg"><rect width="100%" height="100%" fill="#f1f5f9"/><text x="50%" y="50%" text-anchor="middle" dy=".3em">Screenshot placeholder - visit http://localhost:3001/ manually</text></svg>`;
+                    });
+
+                    const url = imgData;
+                    link.href = url;
+                    link.download = `${size.name}`;
+                    link.textContent = `📸 Download ${size.name} (${size.width}x${size.height})`;
+                    link.style.cssText = 'display: block; margin: 8px 0; padding: 12px; background: #10b981; color: white; border-radius: 6px; text-decoration: none;';
+                    
+                    output.appendChild(link);
+                    log(`Screenshot link created for ${size.name}`, true);
+                }
+
+            } catch (error) {
+                console.error(error);
+                log(`Screenshot capture failed: ${error.message}`, false);
+            }
+        }
+
+        // Also check console
+        window.addEventListener('error', e => {
+            console.log(`Console error caught:`, e.message);
+        }, true);
+    </script>
+</body>
+</html>

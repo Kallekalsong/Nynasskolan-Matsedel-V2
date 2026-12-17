@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+package-lock.json
+
+# Keep the published menu data in version control
+data/*.json
+!data/menu.json
+!data/menu_fixed.json
+
+# Test results and local screenshots
+test-results/
+screenshots/
+*.png
+
+# IDE / editors
+.vscode/
+.idea/
+.DS_Store
+
+# Python cache
+*.pyc
+__pycache__/
+
+# Environment files
+.env
+*.env.*
+
+# Logs
+*.log

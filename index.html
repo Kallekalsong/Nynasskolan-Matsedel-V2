@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176b4a">
+  <meta name="description" content="Veckans matsedel, busstider, väder och skolkalender för Nynässkolan i Gävle.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=6">
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=6">
+  <link rel="apple-touch-icon" href="favicon.png?v=6">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>Nynässkolan – Matsedel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Hoppa till innehållet</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span class="brand-copy"><strong>Nynässkolan</strong><small>Matsedel & skolinfo</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Huvudnavigation">
+        <a href="#menu">Matsedel</a>
+        <a href="#bus">Busstider</a>
+        <a href="#weather">Väder</a>
+        <a href="#calendar">Kalender</a>
+      </nav>
+      <div class="header-actions"><button class="install-button" id="install-app" type="button" hidden>＋ Installera app</button>
+        <button class="icon-button" id="settings-open" type="button" aria-label="Öppna inställningar" title="Inställningar">⚙</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page-shell" tabindex="-1">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow">NYNÄSSKOLAN · GÄVLE</p>
+        <h1>Vad blir det för <span>mat?</span></h1>
+        <p class="hero-subtitle">Här hittar du veckans lunch, busstider och en snabb koll på vädret.</p>
+      </div>
+      <div class="hero-note" aria-label="Information">
+        <span class="hero-note-icon" aria-hidden="true">🥗</span>
+        <span><strong>En bra skoldag</strong><small>Börjar med en bra lunch.</small></span>
+      </div>
+    <div class="smart-strip"><article class="smart-card"><span>🎉</span><div><small>NÄSTA LOV</small><strong id="countdown-title">Räknar…</strong><p id="countdown-value"></p></div></article><article class="smart-card"><span>📅</span><div><small>IDAG</small><strong id="today-title">Välkommen!</strong><p id="today-subtitle"></p></div></article></div>
+    </section>
+
+    <section class="panel menu-panel" id="menu" aria-labelledby="menu-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">VECKANS LUNCH</p><h2 id="menu-title">Matsedel</h2></div>
+        <div class="week-controls">
+          <button class="control-button" id="previous-week" type="button" aria-label="Visa föregående vecka">←</button>
+          <label class="visually-hidden" for="week-select">Välj vecka</label>
+          <select id="week-select" aria-label="Välj vecka"><option value="">Laddar veckor…</option></select>
+          <button class="control-button" id="next-week" type="button" aria-label="Visa nästa vecka">→</button>
+        </div>
+      </div>
+      <p class="data-status" id="menu-status" role="status" aria-live="polite">Hämtar aktuell matsedel…</p>
+      <div class="menu-grid" id="menu-grid" aria-live="polite">
+        <div class="loading-card"><span class="spinner" aria-hidden="true"></span><span>Laddar veckans meny…</span></div>
+      </div>
+      <div class="menu-footer">
+        <span id="menu-updated">Meny från Skolmaten</span>
+        <button class="text-button" id="print-menu" type="button">Skriv ut meny ↗</button>
+      </div>
+    </section>
+
+    <section class="panel bus-panel" id="bus" aria-labelledby="bus-title">
+      <div class="section-heading compact-heading">
+        <div><p class="eyebrow">EFTER SKOLAN</p><h2 id="bus-title">Busstider</h2></div>
+        <span class="section-icon" aria-hidden="true">🚌</span>
+      </div>
+      <p class="section-description">Eftermiddagsbuss från Nynässkolan.</p>
+      <div class="bus-alert" id="bus-alert" role="status"><span>🚌</span><strong id="bus-alert-text">Räknar ut nästa buss…</strong></div><div class="bus-grid" id="bus-times">
+        <div class="bus-time"><span>Måndag</span><strong>15:40</strong></div>
+        <div class="bus-time"><span>Tisdag</span><strong>15:40</strong></div>
+        <div class="bus-time"><span>Onsdag</span><strong>15:10</strong></div>
+        <div class="bus-time"><span>Torsdag</span><strong>15:20</strong></div>
+        <div class="bus-time"><span>Fredag</span><strong>15:20</strong></div>
+      </div>
+    </section>
+
+    <div class="info-grid">
+      <section class="panel weather-panel" id="weather" aria-labelledby="weather-title">
+        <div class="section-heading compact-heading">
+          <div><p class="eyebrow">JUST NU</p><h2 id="weather-title">Vädret i Gävle</h2></div>
+          <button class="icon-button refresh-button" id="refresh-weather" type="button" aria-label="Uppdatera väder" title="Uppdatera väder">↻</button>
+        </div>
+        <div id="weather-content" aria-live="polite"><p class="section-description">Hämtar väderprognos…</p></div>
+        <p class="weather-attribution">Väderdata från <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>.</p>
+      </section>
+
+      <section class="panel calendar-panel" id="calendar" aria-labelledby="calendar-title">
+        <div class="section-heading compact-heading">
+          <div><p class="eyebrow">PLANERA FRAMÅT</p><h2 id="calendar-title">Skolkalender</h2></div>
+          <div class="calendar-controls">
+            <button class="control-button" id="previous-month" type="button" aria-label="Föregående månad">←</button>
+            <button class="control-button" id="next-month" type="button" aria-label="Nästa månad">→</button>
+          </div>
+        </div>
+        <p class="calendar-month" id="calendar-month" aria-live="polite"></p>
+        <div class="calendar-grid" id="calendar-grid" role="group" aria-label="Månadskalender"></div>
+        <div class="calendar-legend">
+          <span><i class="legend-dot holiday"></i>Lov</span>
+          <span><i class="legend-dot study"></i>Studiedag</span>
+          <span><i class="legend-dot term"></i>Terminsstart/slut</span>
+        </div>
+        <div class="calendar-selection" id="calendar-selection" aria-live="polite">
+          <strong>Tryck på ett datum</strong><span>Se om det finns något särskilt i skolan.</span>
+        </div>
+        <div class="calendar-upcoming-wrap">
+          <h3>Kommande skoldagar & lov</h3>
+          <div class="calendar-upcoming" id="calendar-upcoming"></div>
+        </div>
+        <p class="calendar-source">Datum enligt <a href="https://www.gavle.se/utbildning-och-barnomsorg/grundskola-och-anpassad-grundskola/lov-ledigheter-och-franvaro-inom-grundskola-och-anpassad-grundskola/lasarsdata/" target="_blank" rel="noopener noreferrer">Gävle kommun</a>. Lokala studiedagar kan tillkomma.</p>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <div><strong>Nynässkolan Matsedel</strong><span>En enkel överblick över skolveckan.</span></div>
+      <a href="https://skolmaten.se/nynasskolan" target="_blank" rel="noopener noreferrer">Källa: Skolmaten ↗</a>
+    </footer>
+  </main>
+
+  <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+    <form method="dialog" class="settings-card">
+      <div class="dialog-heading"><div><p class="eyebrow">ANPASSA</p><h2 id="settings-title">Inställningar</h2></div><button class="icon-button" value="cancel" aria-label="Stäng inställningar">×</button></div>
+      <div class="setting-row"><span><strong>Färgtema</strong><small>Välj en stil för hela sidan.</small></span><span id="theme-count" aria-live="polite">13 teman</span></div>
+      <div class="theme-picker" id="theme-picker" aria-label="Välj färgtema">
+        <button class="theme-choice" type="button" data-theme-choice="forest" aria-pressed="false" aria-label="Välj temat Skogsgrön"><span class="theme-swatch swatch-forest"><i></i><i></i></span><span class="theme-choice-copy"><strong>Skogsgrön</strong><small>Klassisk och naturlig</small></span></button>
+        <button class="theme-choice" type="button" data-theme-choice="ocean" aria-pressed="false" aria-label="Välj temat Havsblå"><span class="theme-swatch swatch-ocean"><i></i><i></i></span><span class="theme-choice-copy"><strong>Havsblå</strong><small>Frisk och sval</small></span></button>
+        <button class="theme-choice" type="button" data-theme-choice="lavender" aria-pressed="false" aria-label="Välj temat Lavendel"><span class="theme-swatch swatch-lavender"><i></i><i></i></span><span class="theme-choice-copy"><strong>Lavendel</strong><small>Mjuk och kreativ</small></span></button>
+        <button class="theme-choice" type="button" data-theme-choice="sunset" aria-pressed="false" aria-label="Välj temat Solnedgång"><span class="theme-swatch swatch-sunset"><i></i><i></i></span><span class="theme-choice-copy"><strong>Solnedgång</strong><small>Varm och solig</small></span></button>
+        <button class="theme-choice" type="button" data-theme-choice="rose" aria-pressed="false" aria-label="Välj temat Rosa"><span class="theme-swatch swatch-rose"><i></i><i></i></span><span class="theme-choice-copy"><strong>Rosa</strong><small>Ljus och lekfull</small></span></button>
+        <button class="theme-choice" type="button" data-theme-choice="midnight" aria-pressed="false" aria-label="Välj temat Midnatt"><span class="theme-swatch swatch-midnight"><i></i><i></i></span><span class="theme-choice-copy"><strong>Midnatt</strong><small>Mörk och fokuserad</small></span></button>
+        <button class="theme-choice" type="button" data-theme-choice="vanilla" aria-pressed="false" aria-label="Välj temat Vanilla Cream"><span class="theme-swatch swatch-vanilla"><i></i><i></i></span><span class="theme-choice-copy"><strong>Vanilla Cream</strong><small>Varm minimalism</small></span></button>
+        <button class="theme-choice" type="button" data-theme-choice="matcha" aria-pressed="false" aria-label="Välj temat Matcha"><span class="theme-swatch swatch-matcha"><i></i><i></i></span><span class="theme-choice-copy"><strong>Matcha</strong><small>Lugn salviagrön</small></span></button>
+        <button class="theme-choice" type="button" data-theme-choice="cherry" aria-pressed="false" aria-label="Välj temat Cherry Blossom"><span class="theme-swatch swatch-cherry"><i></i><i></i></span><span class="theme-choice-copy"><strong>Cherry Blossom</strong><small>Mjuk körsbärsrosa</small></span></button>
+        <button class="theme-choice" type="button" data-theme-choice="graphite" aria-pressed="false" aria-label="Välj temat Graphite"><span class="theme-swatch swatch-graphite"><i></i><i></i></span><span class="theme-choice-copy"><strong>Graphite</strong><small>Elegant grafitgrå</small></span></button>
+        <button class="theme-choice" type="button" data-theme-choice="sky" aria-pressed="false" aria-label="Välj temat Sky"><span class="theme-swatch swatch-sky"><i></i><i></i></span><span class="theme-choice-copy"><strong>Sky</strong><small>Luftig himmelsblå</small></span></button>
+        <button class="theme-choice" type="button" data-theme-choice="retro" aria-pressed="false" aria-label="Välj temat Retro Pop"><span class="theme-swatch swatch-retro"><i></i><i></i></span><span class="theme-choice-copy"><strong>Retro Pop</strong><small>Lekfull retrostil</small></span></button>
+        <button class="theme-choice" type="button" data-theme-choice="aurora" aria-pressed="false" aria-label="Välj temat Aurora"><span class="theme-swatch swatch-aurora"><i></i><i></i></span><span class="theme-choice-copy"><strong>Aurora</strong><small>Norrskenslila</small></span></button>
+      </div>
+      <label class="visually-hidden" for="theme-select">Färgtema</label><select class="theme-select-native" id="theme-select" aria-label="Färgtema"><option value="forest">Skogsgrön</option><option value="ocean">Havsblå</option><option value="lavender">Lavendel</option><option value="sunset">Solnedgång</option><option value="rose">Rosa</option><option value="midnight">Midnatt</option><option value="vanilla">Vanilla Cream</option><option value="matcha">Matcha</option><option value="cherry">Cherry Blossom</option><option value="graphite">Graphite</option><option value="sky">Sky</option><option value="retro">Retro Pop</option><option value="aurora">Aurora</option></select>
+      <label class="setting-row" for="font-size"><span><strong>Textstorlek</strong><small>Gör texten lättare att läsa.</small></span><select id="font-size"><option value="normal">Normal</option><option value="large">Stor</option></select></label>
+      <button class="reset-button" id="reset-settings" type="button">Återställ inställningar</button>
+      <p class="settings-note">Dina val sparas på den här enheten.</p>
+    </form>
+  </dialog>
+  <noscript><p class="noscript">Aktivera JavaScript för att visa matsedel och väder.</p></noscript>
+</body>
+</html>
