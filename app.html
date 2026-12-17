@@ -2,7 +2,10 @@
 <html lang="sv">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Nynässkolan">
   <meta name="theme-color" content="#176b4a">
   <meta name="description" content="Veckans matsedel, busstider, väder och skolkalender för Nynässkolan i Gävle.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=6">
@@ -127,6 +130,20 @@
     </footer>
   </main>
 
+  <dialog class="install-dialog" id="install-help" aria-labelledby="install-help-title">
+    <div class="settings-card install-help-card">
+      <div class="dialog-heading"><div><p class="eyebrow">NYNÄSSKOLAN I FICKAN</p><h2 id="install-help-title">Installera som app</h2><p class="install-intro">Välj enhet och webbläsare så visar vi rätt väg.</p></div><button class="icon-button" type="button" data-close-install aria-label="Stäng installationshjälpen">×</button></div>
+      <div class="install-device-tabs" role="group" aria-label="Välj enhet">
+        <button type="button" class="install-device active" data-device="computer" aria-pressed="true">💻 Dator</button>
+        <button type="button" class="install-device" data-device="iphone" aria-pressed="false">📱 iPhone / iPad</button>
+        <button type="button" class="install-device" data-device="android" aria-pressed="false">🤖 Android</button>
+      </div>
+      <div class="install-browser-row" id="install-browser-row"><label for="install-browser">Din webbläsare</label><select id="install-browser"><option value="chrome">Google Chrome</option><option value="edge">Microsoft Edge</option><option value="opera">Opera</option><option value="firefox">Firefox</option><option value="safari">Safari (Mac)</option></select></div>
+      <div class="install-guide" id="install-guide" aria-live="polite"></div>
+      <div class="install-note" id="install-note"></div>
+      <button class="reset-button" type="button" data-close-install>Klart</button>
+    </div>
+  </dialog>
   <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
     <form method="dialog" class="settings-card">
       <div class="dialog-heading"><div><p class="eyebrow">ANPASSA</p><h2 id="settings-title">Inställningar</h2></div><button class="icon-button" value="cancel" aria-label="Stäng inställningar">×</button></div>
