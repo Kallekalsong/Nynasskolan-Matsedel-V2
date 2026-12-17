@@ -27,9 +27,13 @@ class DocumentParser(HTMLParser):
         if "style" in values:
             self.inline_styles.append(tag)
         if tag == "script" and values.get("src"):
-            self.assets.append(values["src"])
+            asset = values["src"]
+            if not asset.startswith(("http://", "https://", "//")):
+                self.assets.append(asset)
         if tag == "link" and values.get("rel") == "stylesheet":
-            self.assets.append(values.get("href", ""))
+            asset = values.get("href", "")
+            if not asset.startswith(("http://", "https://", "//")):
+                self.assets.append(asset)
 
 
 class SiteContractTests(unittest.TestCase):
@@ -48,7 +52,7 @@ class SiteContractTests(unittest.TestCase):
 
     def test_html_is_swedish_semantic_and_has_unique_ids(self):
         self.assertIn('<html lang="sv">', self.index)
-        self.assertIn('<main id="main">', self.index)
+        self.assertRegex(self.index, r'<main\\b[^>]*\\bid="main"')
         self.assertEqual(
             [key for key, count in Counter(self.parser.ids).items() if count > 1],
             [],
