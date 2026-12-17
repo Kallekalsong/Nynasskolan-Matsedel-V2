@@ -40,6 +40,8 @@ body[data-theme="dark"] {
   --surface-soft: #22352a;
   --page: #101a14;
   --line: #34483a;
+  --green-800: #9bdab1;
+  --green-700: #9bdab1;
   --green-100: #254634;
   --green-50: #1c3024;
   --shadow: 0 16px 42px rgba(0, 0, 0, .22);
