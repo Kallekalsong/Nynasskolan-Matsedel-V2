@@ -586,3 +586,6 @@ body[data-theme="retro"] .day-card{background:linear-gradient(155deg,#fffbed 0%,
 .install-note-copy { margin:15px 0 0; padding:11px 12px; border-radius:11px; background:var(--surface); color:var(--muted); font-size:12px; line-height:1.55; }
 .install-dialog .reset-button { width:100%; margin-top:14px; }
 @media(max-width:390px) { .install-device { font-size:10px; } .install-device-tabs { gap:5px; } }
+
+/* Accessible install action across every color theme. */
+.install-button{background:#174b38;color:#fff}
