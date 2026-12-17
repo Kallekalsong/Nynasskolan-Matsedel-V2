@@ -7,10 +7,29 @@
     ["Måndag", "15:40"], ["Tisdag", "15:40"], ["Onsdag", "15:10"],
     ["Torsdag", "15:20"], ["Fredag", "15:20"]
   ];
-  const SCHOOL_DAYS = {
-    "2027-01-07": "Studiedag",
-    "2027-01-08": "Studiedag"
-  };
+  // Läsårsdatum för Gävle kommuns grundskolor. Nynässkolan 7–9 följer kommunens datum.
+  // Intervallens slutdatum ingår. Lokala studiedagar utöver kommunens gemensamma datum
+  // publiceras inte här eftersom de beslutas av skolans rektor.
+  const SCHOOL_EVENTS = [
+    { start: "2026-12-23", end: "2027-01-06", title: "Jullov", type: "holiday" },
+    { date: "2027-01-07", title: "Vårterminen börjar", type: "term" },
+    { start: "2027-03-01", end: "2027-03-05", title: "Sportlov", type: "holiday" },
+    { start: "2027-03-30", end: "2027-04-02", title: "Påsklov", type: "holiday" },
+    { date: "2027-05-07", title: "Lovdag – klämdag", type: "day-off" },
+    { date: "2027-06-08", title: "Vårterminen slutar", type: "term" },
+    { start: "2027-06-09", end: "2027-08-17", title: "Sommarlov", type: "holiday" },
+    { date: "2027-08-18", title: "Höstterminen börjar", type: "term" },
+    { date: "2027-11-01", end: "2027-11-02", title: "Studiedagar", type: "study" },
+    { start: "2027-11-03", end: "2027-11-05", title: "Höstlov", type: "holiday" },
+    { date: "2027-12-22", title: "Höstterminen slutar", type: "term" },
+    { start: "2027-12-23", end: "2028-01-09", title: "Jullov", type: "holiday" },
+    { date: "2028-01-10", title: "Vårterminen börjar", type: "term" },
+    { start: "2028-02-28", end: "2028-03-03", title: "Sportlov", type: "holiday" },
+    { start: "2028-04-10", end: "2028-04-13", title: "Påsklov", type: "holiday" },
+    { date: "2028-05-26", title: "Lovdag – klämdag", type: "day-off" },
+    { date: "2028-06-08", title: "Vårterminen slutar", type: "term" },
+    { start: "2028-06-09", end: "2028-08-17", title: "Sommarlov", type: "holiday" }
+  ];
   const MONTHS = new Intl.DateTimeFormat("sv-SE", { month: "long", year: "numeric" });
   const WEEKDAY = new Intl.DateTimeFormat("sv-SE", { weekday: "long" });
   const SHORT_WEEKDAY = new Intl.DateTimeFormat("sv-SE", { weekday: "short" });
@@ -220,6 +239,10 @@
     }
   }
 
+  function eventsForDate(key) {
+    return SCHOOL_EVENTS.filter((event) => key >= event.start && key <= (event.end || event.date || event.start) && (!event.date || key === event.date));
+  }
+
   function renderCalendar() {
     const year = state.calendarDate.getFullYear();
     const month = state.calendarDate.getMonth();
@@ -227,6 +250,7 @@
     const offset = (first.getDay() + 6) % 7;
     const daysInMonth = new Date(year, month + 1, 0).getDate();
     const today = new Date();
+    const todayKey = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
     $("calendar-month").textContent = MONTHS.format(first).replace(/^./, (c) => c.toLocaleUpperCase("sv-SE"));
     const grid = $("calendar-grid");
     grid.replaceChildren();
@@ -245,24 +269,66 @@
     for (let day = 1; day <= daysInMonth; day += 1) {
       const date = new Date(year, month, day);
       const key = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-      const event = SCHOOL_DAYS[key];
-      const cell = document.createElement("span");
+      const events = eventsForDate(key);
+      const cell = document.createElement("button");
+      cell.type = "button";
       cell.className = "calendar-date";
       cell.textContent = String(day);
-      if (date.toDateString() === today.toDateString()) {
+      cell.setAttribute("aria-label", `${day} ${MONTHS.format(date)}${events.length ? ", " + events.map((event) => event.title).join(", ") : ""}`);
+      if (key === todayKey) {
         cell.classList.add("is-today");
         cell.setAttribute("aria-current", "date");
       }
-      if (event) {
+      if (events.length) {
         cell.classList.add("has-event");
-        cell.title = event;
-        cell.setAttribute("aria-label", `${day} ${MONTHS.format(date)}, ${event}`);
-      } else {
-        cell.setAttribute("aria-label", `${day} ${MONTHS.format(date)}`);
+        cell.dataset.eventType = events[0].type;
+        cell.title = events.map((event) => event.title).join(", ");
       }
       if (date.getDay() === 0 || date.getDay() === 6) cell.classList.add("is-weekend");
+      cell.addEventListener("click", () => {
+        const detail = $("calendar-selection");
+        detail.replaceChildren();
+        const heading = document.createElement("strong");
+        heading.textContent = date.toLocaleDateString("sv-SE", { weekday: "long", day: "numeric", month: "long" });
+        detail.append(heading);
+        if (events.length) {
+          events.forEach((event) => {
+            const item = document.createElement("span");
+            item.textContent = event.title;
+            item.className = `calendar-event-label ${event.type}`;
+            detail.append(item);
+          });
+        } else {
+          const note = document.createElement("span");
+          note.textContent = "Ingen särskild skoldag noterad.";
+          detail.append(note);
+        }
+      });
       grid.append(cell);
     }
+    const upcoming = SCHOOL_EVENTS
+      .filter((event) => (event.end || event.date || event.start) >= todayKey)
+      .sort((a, b) => a.start.localeCompare(b.start))
+      .slice(0, 4);
+    const list = $("calendar-upcoming");
+    list.replaceChildren();
+    upcoming.forEach((event) => {
+      const item = document.createElement("div");
+      item.className = "upcoming-event";
+      const dateLabel = document.createElement("time");
+      dateLabel.dateTime = event.start || event.date;
+      const endDate = event.end ? localDate(event.end) : null;
+      const startDate = localDate(event.start || event.date);
+      dateLabel.textContent = endDate
+        ? `${startDate.toLocaleDateString("sv-SE", { day: "numeric", month: "short" })}–${endDate.toLocaleDateString("sv-SE", { day: "numeric", month: "short" })}`
+        : startDate.toLocaleDateString("sv-SE", { day: "numeric", month: "short" });
+      const title = document.createElement("strong");
+      title.textContent = event.title;
+      item.append(dateLabel, title);
+      list.append(item);
+    });
+    $("previous-month").disabled = year <= 2026 && month === 0;
+    $("next-month").disabled = year >= 2028 && month === 7;
   }
 
   function applySettings() {
