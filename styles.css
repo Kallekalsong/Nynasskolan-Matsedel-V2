@@ -562,3 +562,24 @@ body[data-theme="retro"] .day-card{background:linear-gradient(155deg,#fffbed 0%,
   .site-header { padding-top: env(safe-area-inset-top); }
   .page-shell { padding-bottom: calc(36px + env(safe-area-inset-bottom)); }
 }
+
+
+/* Interactive installation guide */
+.install-dialog { width:min(520px,calc(100% - 24px)); }
+.install-help-card { padding:clamp(17px,4vw,25px); }
+.install-intro { margin:6px 0 0; color:var(--muted); font-size:13px; }
+.install-device-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin:18px 0 14px; }
+.install-device { min-height:44px; padding:8px 5px; border:1px solid var(--line); border-radius:12px; background:var(--surface-2,var(--surface)); color:var(--ink); font:inherit; font-size:12px; font-weight:750; cursor:pointer; }
+.install-device.active { border-color:var(--accent); background:var(--accent-soft); color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); }
+.install-browser-row { display:grid; gap:7px; margin:0 0 16px; }
+.install-browser-row label { font-size:12px; font-weight:750; color:var(--muted); }
+.install-browser-row select { width:100%; min-height:43px; padding:8px 12px; border:1px solid var(--line); border-radius:11px; background:var(--surface); color:var(--ink); font:inherit; }
+.install-guide { padding:16px; border:1px solid var(--line); border-radius:16px; background:var(--surface-2,var(--surface)); }
+.install-guide h3 { margin:0 0 14px; font-size:17px; }
+.install-step-list { display:flex; flex-direction:column; gap:7px; margin:0; padding:0; list-style:none; }
+.install-step-list li { display:grid; grid-template-columns:28px minmax(0,1fr); align-items:start; gap:10px; font-size:13px; line-height:1.5; color:var(--ink); }
+.install-step-number { display:grid; place-items:center; width:27px; height:27px; border-radius:9px; background:var(--accent-soft); color:var(--accent); font-weight:850; font-size:12px; }
+.install-step-arrow { margin-left:8px; color:var(--accent); font-size:17px; line-height:1; }
+.install-note-copy { margin:15px 0 0; padding:11px 12px; border-radius:11px; background:var(--surface); color:var(--muted); font-size:12px; line-height:1.55; }
+.install-dialog .reset-button { width:100%; margin-top:14px; }
+@media(max-width:390px) { .install-device { font-size:10px; } .install-device-tabs { gap:5px; } }
