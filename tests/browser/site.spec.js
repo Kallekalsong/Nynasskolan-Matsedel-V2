@@ -50,14 +50,22 @@ test("weather forecast renders current conditions and five days", async ({ page 
   await expect(page.locator(".weather-now")).toBeVisible();
 });
 
-test("calendar navigates and marks the official January term start", async ({ page }) => {
+test("calendar marks local study days and hides lunch on school holidays", async ({ page }) => {
   await page.goto("/");
   await page.locator("#next-month").click();
   await expect(page.locator("#calendar-month")).toContainText("Januari 2027");
-  await expect(page.locator('[aria-label="7 januari 2027, Vårterminen börjar"]')).toBeVisible();
-  await expect(page.locator('[aria-label="8 januari 2027"]')).toBeVisible();
-  await page.locator('[aria-label="7 januari 2027, Vårterminen börjar"]').click();
-  await expect(page.locator("#calendar-selection")).toContainText("Vårterminen börjar");
+  const day7 = page.getByRole("button", { name: "7 januari 2027, Studiedag – Nynässkolan (vårterminen börjar)" });
+  const day8 = page.getByRole("button", { name: "8 januari 2027, Studiedag – Nynässkolan" });
+  await expect(day7).toBeVisible();
+  await expect(day8).toBeVisible();
+  await day8.click();
+  await expect(page.locator("#calendar-selection")).toContainText("Studiedag – Nynässkolan");
+  await page.locator("#week-select").selectOption("3");
+  for (const date of ["2027-01-04", "2027-01-05", "2027-01-07", "2027-01-08"]) {
+    await expect(page.locator(`.day-card:has(time[datetime="${date}"])`)).toContainText("ingen skollunch");
+  }
+  await page.locator("#week-select").selectOption("2");
+  await expect(page.locator('.day-card:has(time[datetime="2026-12-28"])')).toContainText("ingen skollunch");
 });
 
 test("settings open, save, persist and reset", async ({ page }) => {
@@ -76,6 +84,27 @@ test("settings open, save, persist and reset", async ({ page }) => {
   await expect(page.locator("body")).toHaveAttribute("data-theme", "forest");
   await expect(page.locator("body")).toHaveAttribute("data-font-size", "normal");
 });
+test("all six themes change page, hero, panel and card appearance", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#settings-open").click();
+  const themes = ["forest", "ocean", "lavender", "sunset", "rose", "midnight"];
+  const appearances = [];
+  for (const theme of themes) {
+    await page.locator("#theme-select").selectOption(theme);
+    appearances.push(await page.evaluate(() => ({
+      page: getComputedStyle(document.body).getPropertyValue("--page").trim(),
+      hero: getComputedStyle(document.querySelector(".hero")).backgroundImage,
+      panel: getComputedStyle(document.querySelector(".panel")).backgroundImage,
+      card: getComputedStyle(document.querySelector(".day-card")).backgroundImage,
+      accent: getComputedStyle(document.body).getPropertyValue("--green-800").trim()
+    })));
+  }
+  expect(new Set(appearances.map(item => item.page)).size).toBe(6);
+  expect(new Set(appearances.map(item => item.hero)).size).toBe(6);
+  expect(new Set(appearances.map(item => item.accent)).size).toBe(6);
+  expect(appearances.every(item => item.panel.includes("linear-gradient") && item.card.includes("linear-gradient"))).toBeTruthy();
+});
+
 
 for (const viewport of [
   { width: 320, height: 720 },
