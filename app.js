@@ -169,7 +169,37 @@
   }
 
   function updateSmartHome(){const now=new Date();const key=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");$("today-title").textContent=now.getHours()<10?"God morgon!":now.getHours()<17?"Ha en fin skoldag!":"Trevlig eftermiddag!";$("today-subtitle").textContent=now.toLocaleDateString("sv-SE",{weekday:"long",day:"numeric",month:"long"});const next=SCHOOL_EVENTS.filter(e=>e.type==="holiday"&&(e.start||e.date)>=key).sort((x,y)=>(x.start||x.date).localeCompare(y.start||y.date))[0];if(next){const start=localDate(next.start||next.date);const days=Math.max(0,Math.ceil((start-localDate(key))/86400000));$("countdown-title").textContent=next.title;$("countdown-value").textContent=days===0?"Börjar idag!":days===1?"Imorgon":days+" dagar kvar";}}
-  function updateBusAlert(){const now=new Date(),weekday=now.getDay(),box=$("bus-alert");if(weekday===0||weekday===6){box.className="bus-alert is-quiet";$("bus-alert-text").textContent="Ingen skolbuss idag – se veckans tider.";return;}const time=BUS_TIMES[weekday-1][1],parts=time.split(":").map(Number),departure=new Date(now.getFullYear(),now.getMonth(),now.getDate(),parts[0],parts[1]),mins=Math.round((departure-now)/60000);box.className="bus-alert";$("bus-alert-text").textContent=mins>30?"Nästa buss "+time+" · "+Math.floor(mins/60)+" h "+mins%60+" min kvar.":mins>15?"Bussen går snart – "+time+", om "+mins+" minuter.":mins>=0?"Dags att göra sig redo! Bussen går "+time+".":"Dagens buss ("+time+") har gått.";if(mins<=30&&mins>=0)box.classList.add(mins<=15?"is-now":"is-soon");}
+  function updateBusAlert() {
+    const now = new Date();
+    const weekday = now.getDay();
+    const box = $("bus-alert");
+    const grid = $("bus-times");
+
+    // Mark the weekday's departure card, matching the menu's IDAG highlight.
+    [...grid.children].forEach((item, index) => {
+      const isToday = weekday >= 1 && weekday <= 5 && index === weekday - 1;
+      item.classList.toggle("is-today", isToday);
+      if (isToday) item.setAttribute("aria-current", "date");
+      else item.removeAttribute("aria-current");
+    });
+
+    if (weekday === 0 || weekday === 6) {
+      box.className = "bus-alert is-quiet";
+      $("bus-alert-text").textContent = "Ingen skolbuss idag – se veckans tider.";
+      return;
+    }
+    const time = BUS_TIMES[weekday - 1][1];
+    const parts = time.split(":").map(Number);
+    const departure = new Date(now.getFullYear(), now.getMonth(), now.getDate(), parts[0], parts[1]);
+    const mins = Math.round((departure - now) / 60000);
+    box.className = "bus-alert";
+    $("bus-alert-text").textContent = mins > 30
+      ? "Nästa buss " + time + " · " + Math.floor(mins / 60) + " h " + mins % 60 + " min kvar."
+      : mins > 15 ? "Bussen går snart – " + time + ", om " + mins + " minuter."
+      : mins >= 0 ? "Dags att göra sig redo! Bussen går " + time + "."
+      : "Dagens buss (" + time + ") har gått.";
+    if (mins <= 30 && mins >= 0) box.classList.add(mins <= 15 ? "is-now" : "is-soon");
+  }
   function setupPWA(){const button=$("install-app");window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();state.installPrompt=event;button.hidden=false;});button.addEventListener("click",async()=>{if(!state.installPrompt)return;state.installPrompt.prompt();await state.installPrompt.userChoice;state.installPrompt=null;button.hidden=true;});if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(error=>console.warn("PWA:",error)));}
   async function loadMenu() {
     try {
