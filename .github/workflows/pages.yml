@@ -42,8 +42,16 @@ jobs:
         if: github.event_name != 'push'
         run: python scripts/fetch_menu.py
 
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
       - name: Run JavaScript, HTML, CSS and menu tests
         run: npm test
+
+      - name: Run real Chromium browser and accessibility tests
+        run: npm run test:browser
 
       - name: Validate production menu
         run: |
