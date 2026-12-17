@@ -451,8 +451,8 @@
     bindEvents();
     applySettings();
     renderCalendar();
-    updateSmartHome(); updateBusAlert(); window.setInterval(updateBusAlert,30000); setupPWA();
     renderBusTimes();
+    updateSmartHome(); updateBusAlert(); window.setInterval(updateBusAlert,30000); setupPWA();
     loadMenu();
     loadWeather();
   }
