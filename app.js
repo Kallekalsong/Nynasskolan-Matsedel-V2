@@ -168,7 +168,27 @@
     $("menu-updated").textContent = `Vecka ${week.week} · ${first.toLocaleDateString("sv-SE", { day: "numeric", month: "short" })}–${last.toLocaleDateString("sv-SE", { day: "numeric", month: "short" })}`;
   }
 
-  function updateSmartHome(){const now=new Date();const key=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");$("today-title").textContent=now.getHours()<10?"God morgon!":now.getHours()<17?"Ha en fin skoldag!":"Trevlig eftermiddag!";$("today-subtitle").textContent=now.toLocaleDateString("sv-SE",{weekday:"long",day:"numeric",month:"long"});const next=SCHOOL_EVENTS.filter(e=>e.type==="holiday"&&(e.start||e.date)>=key).sort((x,y)=>(x.start||x.date).localeCompare(y.start||y.date))[0];if(next){const start=localDate(next.start||next.date);const days=Math.max(0,Math.ceil((start-localDate(key))/86400000));$("countdown-title").textContent=next.title;$("countdown-value").textContent=days===0?"Börjar idag!":days===1?"Imorgon":days+" dagar kvar";}}
+  function updateSmartHome() {
+    const now = new Date();
+    const key = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+    const hour = now.getHours();
+    const greeting = hour < 5 ? "God natt!"
+      : hour < 10 ? "God morgon!"
+      : hour < 14 ? "Ha en fin skoldag!"
+      : hour < 18 ? "Trevlig eftermiddag!"
+      : hour < 22 ? "Trevlig kväll!"
+      : "God natt!";
+    $("today-title").textContent = greeting;
+    $("today-subtitle").textContent = now.toLocaleDateString("sv-SE", { weekday: "long", day: "numeric", month: "long" });
+    const next = SCHOOL_EVENTS.filter((event) => event.type === "holiday" && (event.start || event.date) >= key)
+      .sort((a, b) => (a.start || a.date).localeCompare(b.start || b.date))[0];
+    if (next) {
+      const start = localDate(next.start || next.date);
+      const days = Math.max(0, Math.ceil((start - localDate(key)) / 86400000));
+      $("countdown-title").textContent = next.title;
+      $("countdown-value").textContent = days === 0 ? "Börjar idag!" : days === 1 ? "Imorgon" : days + " dagar kvar";
+    }
+  }
   function updateBusAlert() {
     const now = new Date();
     const weekday = now.getDay();
@@ -542,7 +562,7 @@
     applySettings();
     renderCalendar();
     renderBusTimes();
-    updateSmartHome(); updateBusAlert(); window.setInterval(updateBusAlert,30000); setupPWA();
+    updateSmartHome(); updateBusAlert(); window.setInterval(updateBusAlert, 30000); window.setInterval(updateSmartHome, 60000); setupPWA();
     loadMenu();
     loadWeather();
   }
