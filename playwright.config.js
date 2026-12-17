@@ -1,74 +1,20 @@
-/// <reference path="globals.d.ts" />
-import { defineConfig, devices } from '@playwright/test';
+const { defineConfig } = require("@playwright/test");
 
-export default defineConfig({
-  // Project configurations for each viewport breakpoint
-  projects: [
-    {
-      name: 'test-desktop-large',
-      use: {
-        deviceScaleFactor: 2,
-        viewport: { width: 1920, height: 1080 },
-        baseURL: 'http://localhost:3001/',
-        screenshot: 'only-on-failure',
-      },
-    },
-    {
-      name: 'test-desktop-large-1366',
-      use: {
-        deviceScaleFactor: 2,
-        viewport: { width: 1366, height: 900 },
-        baseURL: 'http://localhost:3001/',
-        screenshot: 'only-on-failure',
-      },
-    },
-    {
-      name: 'test-tablet-portrait',
-      use: {
-        deviceScaleFactor: 2,
-        viewport: { width: 768, height: 1024 },
-        baseURL: 'http://localhost:3001/',
-        screenshot: 'only-on-failure',
-      },
-    },
-    {
-      name: 'test-tablet-landscape',
-      use: {
-        deviceScaleFactor: 2,
-        viewport: { width: 1024, height: 768 },
-        baseURL: 'http://localhost:3001/',
-        screenshot: 'only-on-failure',
-      },
-    },
-    {
-      name: 'test-mobile-portrait',
-      use: {
-        deviceScaleFactor: 2,
-        viewport: { width: 480, height: 900 },
-        baseURL: 'http://localhost:3001/',
-        screenshot: 'only-on-failure',
-      },
-    },
-    {
-      name: 'test-mobile-landscape',
-      use: {
-        deviceScaleFactor: 2,
-        viewport: { width: 390, height: 844 },
-        baseURL: 'http://localhost:3001/',
-        screenshot: 'only-on-failure',
-      },
-    },
-  ],
-
-  testDir: './tests/responsive',
+module.exports = defineConfig({
+  testDir: "./tests/browser",
   fullyParallel: true,
-  reporter: [
-    ['list'],
-    ['json', { outputFile: 'test-results/results.json' }],
-    ['html', { outputFolder: 'test-results/report' }],
-  ],
-  retries: 1,
+  timeout: 30000,
+  expect: { timeout: 7000 },
+  reporter: "list",
   use: {
-    trace: 'on-first-retry',
+    baseURL: "http://127.0.0.1:3001",
+    trace: "retain-on-failure",
+    screenshot: "only-on-failure"
   },
+  webServer: {
+    command: "npm start",
+    url: "http://127.0.0.1:3001",
+    reuseExistingServer: !process.env.CI,
+    timeout: 30000
+  }
 });

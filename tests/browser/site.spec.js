@@ -1,0 +1,160 @@
+const { test, expect } = require("@playwright/test");
+
+test.beforeEach(async ({ page }) => {
+  await page.route("https://api.open-meteo.com/**", async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        current: { temperature_2m: -2, apparent_temperature: -5, weather_code: 71, wind_speed_10m: 12 },
+        daily: {
+          time: ["2026-12-17", "2026-12-18", "2026-12-19", "2026-12-20", "2026-12-21"],
+          weather_code: [71, 3, 0, 61, 2],
+          temperature_2m_max: [-1, 0, 2, 1, 3],
+          temperature_2m_min: [-6, -4, -2, -3, -1]
+        }
+      })
+    });
+  });
+});
+
+test("production entry loads menu, styles and script without runtime errors", async ({ page }) => {
+  const pageErrors = [];
+  page.on("pageerror", error => pageErrors.push(error.message));
+  const response = await page.goto("/");
+  expect(response.status()).toBe(200);
+  await expect(page).toHaveTitle("Nynässkolan – Matsedel");
+  await expect(page.locator(".day-card")).toHaveCount(5);
+  await expect(page.locator(".meal-option").first()).toContainText("Chili sin carne");
+  await expect(page.locator("#menu-status")).toContainText("Meny hämtad");
+  expect(pageErrors).toEqual([]);
+});
+
+test("week selector and previous/next controls navigate real data", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#week-select option")).toHaveCount(4);
+  await page.locator("#week-select").selectOption("1");
+  await expect(page.locator("#menu-updated")).toContainText("Vecka 52");
+  await expect(page.locator(".day-card")).toHaveCount(5);
+  await page.locator("#previous-week").click();
+  await expect(page.locator("#menu-updated")).toContainText("Vecka 51");
+  await page.locator("#next-week").click();
+  await expect(page.locator("#menu-updated")).toContainText("Vecka 52");
+});
+
+test("weather forecast renders current conditions and five days", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".weather-now")).toContainText("-2°");
+  await expect(page.locator(".forecast-day")).toHaveCount(5);
+  await page.locator("#refresh-weather").click();
+  await expect(page.locator(".weather-now")).toBeVisible();
+});
+
+test("calendar navigates and marks the known January study days", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#next-month").click();
+  await expect(page.locator("#calendar-month")).toContainText("Januari 2027");
+  await expect(page.locator('[aria-label="7 januari 2027, Studiedag"]')).toBeVisible();
+  await expect(page.locator('[aria-label="8 januari 2027, Studiedag"]')).toBeVisible();
+});
+
+test("settings open, save, persist and reset", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#settings-open").click();
+  await expect(page.locator("#settings-dialog")).toBeVisible();
+  await page.locator("#dark-mode").check();
+  await page.locator("#font-size").selectOption("large");
+  await expect(page.locator("body")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("body")).toHaveAttribute("data-font-size", "large");
+  await page.reload();
+  await expect(page.locator("body")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("body")).toHaveAttribute("data-font-size", "large");
+  await page.locator("#settings-open").click();
+  await page.locator("#reset-settings").click();
+  await expect(page.locator("body")).toHaveAttribute("data-theme", "light");
+  await expect(page.locator("body")).toHaveAttribute("data-font-size", "normal");
+});
+
+for (const viewport of [
+  { width: 320, height: 720 },
+  { width: 375, height: 812 },
+  { width: 390, height: 844 },
+  { width: 768, height: 1024 },
+  { width: 1366, height: 900 },
+  { width: 1920, height: 1080 }
+]) {
+  test(`responsive layout has no horizontal overflow at ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto("/");
+    await expect(page.locator(".day-card")).toHaveCount(5);
+    const dimensions = await page.evaluate(() => ({
+      width: document.documentElement.clientWidth,
+      scrollWidth: document.documentElement.scrollWidth
+    }));
+    expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.width + 1);
+    await expect(page.locator(".brand")).toBeVisible();
+    await expect(page.locator("#menu")).toBeVisible();
+  });
+}
+
+test("print mode hides navigation and secondary panels but keeps menu", async ({ page }) => {
+  await page.goto("/");
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator(".site-header")).toBeHidden();
+  await expect(page.locator(".menu-panel")).toBeVisible();
+  await expect(page.locator(".info-grid")).toBeHidden();
+});
+
+test("shared week URL opens the requested week", async ({ page }) => {
+  await page.goto("/#week=2026-W52");
+  await expect(page.locator("#menu-updated")).toContainText("Vecka 52");
+  await expect(page.locator("#week-select")).toHaveValue("1");
+});
+
+test("menu data failure shows a readable fallback instead of a blank page", async ({ page }) => {
+  await page.route("**/data/menu.json", route => route.fulfill({ status: 503, body: "Unavailable" }));
+  await page.goto("/");
+  await expect(page.locator(".error-state")).toContainText("Matsedeln kunde inte hämtas");
+  await expect(page.locator("#bus-times .bus-time")).toHaveCount(5);
+});
+
+test("navigation and settings are keyboard accessible", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("navigation", { name: "Huvudnavigation" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Öppna inställningar" })).toBeVisible();
+  await page.keyboard.press("Tab");
+  await expect(page.locator(".skip-link")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#main")).toBeFocused();
+});
+
+test("page passes WCAG 2.1 AA automated accessibility checks", async ({ page }) => {
+  const AxeBuilder = require("@axe-core/playwright").default;
+  await page.goto("/");
+  const axe = new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]);
+  const lightResults = await axe.analyze();
+  expect(lightResults.violations).toEqual([]);
+  await page.locator("#settings-open").click();
+  await page.locator("#dark-mode").check();
+  await page.locator("#settings-dialog [value='cancel']").click();
+  const darkResults = await axe.analyze();
+  expect(darkResults.violations).toEqual([]);
+});
+
+test("capture mobile and desktop screenshots for visual review", async ({ page }) => {
+  const fs = require("node:fs");
+  fs.mkdirSync("test-results/visual-review", { recursive: true });
+  for (const viewport of [
+    { width: 390, height: 844, name: "mobile-390" },
+    { width: 1366, height: 900, name: "desktop-1366" }
+  ]) {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    await page.goto("/");
+    await expect(page.locator(".day-card")).toHaveCount(5);
+    await expect(page.locator(".forecast-day")).toHaveCount(5);
+    await page.screenshot({
+      path: `test-results/visual-review/${viewport.name}.png`,
+      fullPage: true
+    });
+  }
+});

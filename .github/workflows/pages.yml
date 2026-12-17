@@ -1,36 +1,104 @@
-name: Deploy to GitHub Pages
+name: Build and deploy V2
 
 on:
   push:
-    branches: [ master ]
+    branches: [master]
+  schedule:
+    - cron: "17 * * * *"
   workflow_dispatch:
 
-# Allow one concurrent deployment
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
 concurrency:
-  group: "pages"
-  cancel-in-progress: true
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   build:
-    name: Build and Deploy
+    name: Test, build and publish
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Checkout repo
+      - name: Checkout
         uses: actions/checkout@v4
-      
-      # No build needed for static site
-      - name: Setup Pages
-        id: pages
-        uses: actions/configure-pages@v4
-      
-      - name: Upload artifact
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Refresh menu from Skolmaten
+        run: python scripts/fetch_menu.py
+
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Run JavaScript, HTML, CSS and menu tests
+        run: npm test
+
+      - name: Run real Chromium browser and accessibility tests
+        run: npm run test:browser
+
+      - name: Validate production menu
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from datetime import date
+
+          data = json.loads(Path("data/menu.json").read_text(encoding="utf-8"))
+          assert data.get("status") == "ok", "Menu status is not ok"
+          assert data.get("school") == "Nynässkolan", "Wrong school in menu data"
+          assert data.get("weeks"), "No published weeks"
+          for week in data["weeks"]:
+              assert week.get("days"), f"Week {week.get('week')} has no days"
+              for day in week["days"]:
+                  iso = date.fromisoformat(day["date"]).isocalendar()
+                  assert (iso.year, iso.week) == (int(week["year"]), int(week["week"])), day
+          print(f"Validated {len(data['weeks'])} weeks for {data['school']}.")
+          PY
+
+      - name: Commit refreshed menu
+        run: |
+          if ! git diff --quiet -- data/menu.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/menu.json
+            git commit -m "Update V2 menu from Skolmaten"
+            git push
+          else
+            echo "Menu data is already up to date."
+          fi
+
+      - name: Prepare clean production site
+        run: |
+          mkdir -p dist/data
+          cp index.html app.js styles.css dist/
+          cp data/menu.json dist/data/menu.json
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload production site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
-      
+          path: dist
+
       - name: Deploy to GitHub Pages
-        env:
-          PAGE_DOMAIN: github.com
-          ACTIONS_CACHE_URL: ${{ secrets.ACTIONS_CACHE_URL }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        id: deployment
         uses: actions/deploy-pages@v4
