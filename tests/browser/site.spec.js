@@ -50,12 +50,14 @@ test("weather forecast renders current conditions and five days", async ({ page 
   await expect(page.locator(".weather-now")).toBeVisible();
 });
 
-test("calendar navigates and marks the known January study days", async ({ page }) => {
+test("calendar navigates and marks the official January term start", async ({ page }) => {
   await page.goto("/");
   await page.locator("#next-month").click();
   await expect(page.locator("#calendar-month")).toContainText("Januari 2027");
-  await expect(page.locator('[aria-label="7 januari 2027, Studiedag"]')).toBeVisible();
-  await expect(page.locator('[aria-label="8 januari 2027, Studiedag"]')).toBeVisible();
+  await expect(page.locator('[aria-label="7 januari 2027, Vårterminen börjar"]')).toBeVisible();
+  await expect(page.locator('[aria-label="8 januari 2027"]')).toBeVisible();
+  await page.locator('[aria-label="7 januari 2027, Vårterminen börjar"]').click();
+  await expect(page.locator("#calendar-selection")).toContainText("Vårterminen börjar");
 });
 
 test("settings open, save, persist and reset", async ({ page }) => {
