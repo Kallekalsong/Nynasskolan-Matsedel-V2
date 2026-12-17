@@ -342,17 +342,25 @@
   function applySettings() {
     let settings = {};
     try { settings = JSON.parse(localStorage.getItem("nynas-v2-settings") || "{}"); } catch { /* ignore invalid stored settings */ }
-    const allowedThemes = ["forest", "ocean", "lavender", "sunset", "rose", "midnight"];
+    const allowedThemes = ["forest", "ocean", "lavender", "sunset", "rose", "midnight", "vanilla", "matcha", "cherry", "graphite", "sky", "retro", "aurora"];
     const theme = allowedThemes.includes(settings.theme) ? settings.theme : (settings.darkMode ? "midnight" : "forest");
     document.body.dataset.theme = theme;
     document.body.dataset.fontSize = settings.fontSize === "large" ? "large" : "normal";
     $("theme-select").value = theme;
+    syncThemeChoices(theme);
     $("font-size").value = settings.fontSize === "large" ? "large" : "normal";
+  }
+
+  function syncThemeChoices(theme) {
+    document.querySelectorAll("[data-theme-choice]").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.themeChoice === theme));
+    });
   }
 
   function saveSettings() {
     const settings = { theme: $("theme-select").value, fontSize: $("font-size").value };
     document.body.dataset.theme = settings.theme;
+    syncThemeChoices(settings.theme);
     document.body.dataset.fontSize = settings.fontSize;
     try { localStorage.setItem("nynas-v2-settings", JSON.stringify(settings)); } catch { /* storage may be disabled */ }
   }
@@ -381,6 +389,12 @@
     $("print-menu").addEventListener("click", () => window.print());
     $("settings-open").addEventListener("click", () => $("settings-dialog").showModal());
     $("theme-select").addEventListener("change", saveSettings);
+    $("theme-picker").addEventListener("click", (event) => {
+      const choice = event.target.closest("[data-theme-choice]");
+      if (!choice) return;
+      $("theme-select").value = choice.dataset.themeChoice;
+      saveSettings();
+    });
     $("font-size").addEventListener("change", saveSettings);
     $("reset-settings").addEventListener("click", () => {
       $("theme-select").value = "forest";
