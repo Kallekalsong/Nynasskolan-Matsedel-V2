@@ -236,6 +236,53 @@
       });
     }
   }
+  const INSTALL_GUIDES = {
+    computer: {
+      chrome: { title: "Google Chrome", steps: ["Öppna Nynässkolan Matsedel i Chrome.", "Klicka på installationsikonen längst till höger i adressfältet om den visas.", "Välj Installera och bekräfta."], note: "Om ikonen inte syns: öppna ⋮ uppe till höger → Casta, spara och dela → Installera sidan som app (menynamn kan variera)." },
+      edge: { title: "Microsoft Edge", steps: ["Öppna sidan i Edge.", "Klicka på appikonen i adressfältet, om den visas.", "Välj Installera och bekräfta. Du kan också hitta appen via ⋯ → Appar → Installera den här webbplatsen som en app."], note: "Efter installationen kan du fästa appen i aktivitetsfältet eller Start-menyn." },
+      opera: { title: "Opera", steps: ["Öppna sidan i Opera.", "Öppna Opera-menyn uppe till vänster.", "Leta efter Installera sida som app eller skapa en genväg om alternativet visas."], note: "Opera-versioner kan skilja sig. Om installationsalternativ saknas kan du skapa en genväg via webbläsarens meny." },
+      firefox: { title: "Firefox", steps: ["Öppna sidan i Firefox.", "Klicka på menyknappen ☰ uppe till höger.", "Firefox på dator har inte inbyggt stöd för att installera webbplatser som fristående PWA-appar. Välj i stället Skapa genväg om ditt system eller en tilläggsfunktion erbjuder det."], note: "Vill du installera som riktig webbapp på datorn rekommenderar vi Chrome eller Edge." },
+      safari: { title: "Safari på Mac", steps: ["Öppna sidan i Safari på macOS Sonoma eller senare.", "Välj Arkiv i menyraden.", "Klicka på Lägg till i Dock… och välj Lägg till."], note: "Funktionen Lägg till i Dock finns i nyare macOS-versioner. På iPhone/iPad använder du i stället Dela → Lägg till på hemskärmen." }
+    },
+    iphone: { safari: { title: "Safari på iPhone / iPad", steps: ["Öppna den här sidan i Safari.", "Tryck på Dela-knappen – fyrkanten med pil uppåt.", "Rulla ned och välj Lägg till på hemskärmen.", "Tryck på Lägg till uppe till höger. Klart!"], note: "Om du inte hittar valet: öppna delningsmenyn, rulla längst ned och tryck på Redigera åtgärder." } },
+    android: { chrome: { title: "Chrome på Android", steps: ["Öppna sidan i Chrome.", "Tryck på ⋮ uppe till höger.", "Välj Installera app eller Lägg till på startskärmen.", "Bekräfta genom att trycka på Installera eller Lägg till."], note: "På vissa Android-mobiler visas en installationsbanner längst ned på sidan." } }
+  };
+
+  function renderInstallGuide() {
+    const device = document.querySelector("[data-device].active")?.dataset.device || "computer";
+    const browserSelect = $("install-browser");
+    const browserRow = $("install-browser-row");
+    const browser = device === "iphone" ? "safari" : device === "android" ? "chrome" : browserSelect.value;
+    browserRow.hidden = device !== "computer";
+    const guide = INSTALL_GUIDES[device][browser];
+    $("install-guide").replaceChildren();
+    const heading = document.createElement("h3");
+    heading.textContent = guide.title;
+    const list = document.createElement("ol");
+    list.className = "install-step-list";
+    guide.steps.forEach((step, index) => {
+      const item = document.createElement("li");
+      const number = document.createElement("span");
+      number.className = "install-step-number";
+      number.textContent = String(index + 1);
+      const copy = document.createElement("span");
+      copy.textContent = step;
+      item.append(number, copy);
+      list.append(item);
+      if (index < guide.steps.length - 1) {
+        const arrow = document.createElement("span");
+        arrow.className = "install-step-arrow";
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = "↓";
+        list.append(arrow);
+      }
+    });
+    const note = document.createElement("p");
+    note.className = "install-note-copy";
+    note.textContent = guide.note;
+    $("install-guide").append(heading, list, note);
+  }
+
   async function loadMenu() {
     try {
       const response = await fetch(MENU_URL, { cache: "no-store", headers: { Accept: "application/json" } });
@@ -464,6 +511,12 @@
     });
     $("print-menu").addEventListener("click", () => window.print());
     $("settings-open").addEventListener("click", () => $("settings-dialog").showModal());
+    document.querySelectorAll("[data-device]").forEach((button) => button.addEventListener("click", () => {
+      document.querySelectorAll("[data-device]").forEach((tab) => { const active = tab === button; tab.classList.toggle("active", active); tab.setAttribute("aria-pressed", String(active)); });
+      renderInstallGuide();
+    }));
+    $("install-browser").addEventListener("change", renderInstallGuide);
+    renderInstallGuide();
     document.querySelectorAll("[data-close-install]").forEach((button) => button.addEventListener("click", () => $("install-help").close()));
     $("install-help").addEventListener("click", (event) => { if (event.target === $("install-help")) $("install-help").close(); });
     $("theme-select").addEventListener("change", saveSettings);
