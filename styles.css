@@ -502,3 +502,63 @@ body[data-theme="retro"] .day-card{background:linear-gradient(155deg,#fffbed 0%,
   letter-spacing: .08em;
 }
 .bus-time.is-today strong { color: var(--green-900); font-weight: 900; }
+
+
+/* Mobile polish and reserved space for the bus "IDAG" label. */
+.bus-time.is-today {
+  padding-top: 31px;
+  min-height: 70px;
+}
+.bus-time.is-today::after {
+  top: 7px;
+  right: 9px;
+}
+.bus-time.is-today span,
+.bus-time.is-today strong {
+  position: relative;
+  z-index: 1;
+}
+.install-dialog {
+  width: min(440px, calc(100% - 28px));
+  max-width: none;
+  max-height: min(86dvh, 680px);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 80px rgba(0,0,0,.28);
+}
+.install-dialog::backdrop { background: rgba(10,18,14,.58); backdrop-filter: blur(5px); }
+.install-help-card { padding: 23px; }
+.install-steps { color: var(--muted); font-size: 13px; line-height: 1.65; }
+.install-steps p { margin: 12px 0 6px; }
+.install-steps strong { color: var(--ink); }
+.install-steps ol { margin: 6px 0 17px; padding-left: 22px; }
+.install-steps li { padding: 2px 0; }
+.install-dialog .reset-button { width: 100%; }
+@media (max-width: 680px) {
+  .site-header { padding-top: env(safe-area-inset-top); }
+  .header-inner { row-gap: 7px; }
+  .install-button { min-height: 38px; padding: 8px 10px; font-size: 10px; white-space: nowrap; }
+  .main-nav a { min-height: 36px; display: inline-flex; align-items: center; }
+  .page-shell { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+  .hero { border-radius: 19px; }
+  .panel { border-radius: 18px; }
+  .bus-time.is-today { padding-top: 31px; min-height: 72px; }
+  .calendar-date, .control-button, .icon-button { min-width: 38px; min-height: 38px; }
+  .calendar-selection { overflow-wrap: anywhere; }
+}
+@media (max-width: 430px) {
+  .menu-grid { grid-template-columns: minmax(0, 1fr); }
+  .day-card { padding: 15px 16px; }
+  .meal-list { gap: 12px; }
+  .smart-card { border-radius: 16px; }
+  .bus-grid { gap: 9px; }
+  .bus-time { min-height: 58px; }
+}
+@media (display-mode: standalone) {
+  .site-header { padding-top: env(safe-area-inset-top); }
+  .page-shell { padding-bottom: calc(36px + env(safe-area-inset-bottom)); }
+}
