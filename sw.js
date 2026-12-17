@@ -37,7 +37,9 @@ self.addEventListener("fetch", (event) => {
         if (response.ok) {
           const cache = await caches.open(CACHE);
           await cache.put(request, response.clone());
+          return response;
         }
+        if (cached) return cached;
         return response;
       } catch (error) {
         if (cached) return cached;
