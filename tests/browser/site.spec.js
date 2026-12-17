@@ -104,3 +104,26 @@ test("print mode hides navigation and secondary panels but keeps menu", async ({
   await expect(page.locator(".menu-panel")).toBeVisible();
   await expect(page.locator(".info-grid")).toBeHidden();
 });
+
+test("shared week URL opens the requested week", async ({ page }) => {
+  await page.goto("/#week=2026-W52");
+  await expect(page.locator("#menu-updated")).toContainText("Vecka 52");
+  await expect(page.locator("#week-select")).toHaveValue("1");
+});
+
+test("menu data failure shows a readable fallback instead of a blank page", async ({ page }) => {
+  await page.route("**/data/menu.json", route => route.fulfill({ status: 503, body: "Unavailable" }));
+  await page.goto("/");
+  await expect(page.locator(".error-state")).toContainText("Matsedeln kunde inte hämtas");
+  await expect(page.locator("#bus-times .bus-time")).toHaveCount(5);
+});
+
+test("navigation and settings are keyboard accessible", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("navigation", { name: "Huvudnavigation" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Öppna inställningar" })).toBeVisible();
+  await page.keyboard.press("Tab");
+  await expect(page.locator(".skip-link")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#main")).toBeFocused();
+});
