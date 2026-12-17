@@ -30,6 +30,47 @@ test("production entry loads menu, styles and script without runtime errors", as
   expect(pageErrors).toEqual([]);
 });
 
+test("smart home greeting matches morning, school day, afternoon and evening", async ({ page }) => {
+  for (const [timestamp, greeting] of [
+    ["2026-12-17T07:30:00+01:00", "God morgon!"],
+    ["2026-12-17T11:30:00+01:00", "Ha en fin skoldag!"],
+    ["2026-12-17T16:00:00+01:00", "Trevlig eftermiddag!"],
+    ["2026-12-17T21:00:00+01:00", "Trevlig kväll!"],
+    ["2026-12-17T23:00:00+01:00", "God natt!"]
+  ]) {
+    await page.clock.setFixedTime(new Date(timestamp));
+    await page.goto("/");
+    await expect(page.locator("#today-title")).toHaveText(greeting);
+  }
+});
+
+test("Thursday today labels and bus content stay separated on narrow screens", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-17T14:00:00+01:00"));
+  for (const width of [320, 360, 375, 390, 430, 768, 1366]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const bus = page.locator(".bus-time.is-today");
+    await expect(bus).toHaveCount(1);
+    const geometry = await bus.evaluate((card) => {
+      const day = card.querySelector("span").getBoundingClientRect();
+      const time = card.querySelector("strong").getBoundingClientRect();
+      const bounds = card.getBoundingClientRect();
+      return {
+        dayRight: day.right, timeLeft: time.left,
+        dayBottom: day.bottom, timeTop: time.top,
+        cardTop: bounds.top, cardBottom: bounds.bottom,
+        cardLeft: bounds.left, cardRight: bounds.right
+      };
+    });
+    expect(geometry.dayRight).toBeLessThanOrEqual(geometry.timeLeft + 1);
+    expect(geometry.timeTop).toBeGreaterThanOrEqual(geometry.cardTop + 25);
+    expect(geometry.cardLeft).toBeGreaterThanOrEqual(0);
+    expect(geometry.cardRight).toBeLessThanOrEqual(width + 1);
+    const todayBadge = page.locator(".day-card.is-today .today-badge");
+    await expect(todayBadge).toBeVisible();
+  }
+});
+
 test("week selector and previous/next controls navigate real data", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#week-select option")).toHaveCount(4);
