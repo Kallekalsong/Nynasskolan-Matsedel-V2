@@ -15,9 +15,9 @@ concurrency:
 
 jobs:
   test:
-    name: HTML, CSS, JavaScript and data tests
+    name: HTML, CSS, data and browser tests
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -32,5 +32,13 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Check JavaScript syntax and run all tests
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Run JavaScript, HTML, CSS and menu tests
         run: npm test
+
+      - name: Run real Chromium browser tests
+        run: npm run test:browser
