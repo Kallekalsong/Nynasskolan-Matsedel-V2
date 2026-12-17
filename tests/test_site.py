@@ -52,7 +52,7 @@ class SiteContractTests(unittest.TestCase):
 
     def test_html_is_swedish_semantic_and_has_unique_ids(self):
         self.assertIn('<html lang="sv">', self.index)
-        self.assertIn('<main id="main" class="page-shell">', self.index)
+        self.assertIn('<main id="main" class="page-shell" tabindex="-1">', self.index)
         self.assertEqual(
             [key for key, count in Counter(self.parser.ids).items() if count > 1],
             [],
