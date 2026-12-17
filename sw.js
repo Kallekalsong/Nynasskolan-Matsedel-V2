@@ -1,4 +1,4 @@
-const CACHE = "nynas-v2-shell-v5";
+const CACHE = "nynas-v2-shell-v6";
 const CORE = [
   "./", "./index.html", "./styles.css", "./app.js",
   "./manifest.webmanifest", "./app-icon.svg", "./favicon.svg",
@@ -28,6 +28,26 @@ self.addEventListener("fetch", (event) => {
 
   event.respondWith((async () => {
     const cached = await caches.match(request);
+
+    // Menu data changes independently of the app shell: always prefer the
+    // newest published JSON, while keeping the last good copy for offline use.
+    if (url.pathname.endsWith("/data/menu.json")) {
+      try {
+        const response = await fetch(request, { cache: "no-store" });
+        if (response.ok) {
+          const cache = await caches.open(CACHE);
+          await cache.put(request, response.clone());
+        }
+        return response;
+      } catch (error) {
+        if (cached) return cached;
+        return new Response("Matsedeln är inte tillgänglig offline ännu.", {
+          status: 503,
+          headers: { "Content-Type": "text/plain; charset=utf-8" }
+        });
+      }
+    }
+
     if (cached) return cached;
     try {
       const response = await fetch(request);
