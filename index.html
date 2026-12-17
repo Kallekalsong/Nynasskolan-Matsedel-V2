@@ -2,7 +2,7 @@
 <html lang="sv">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n  <meta name="apple-mobile-web-app-capable" content="yes">\n  <meta name="apple-mobile-web-app-status-bar-style" content="default">\n  <meta name="apple-mobile-web-app-title" content="Nynässkolan">
   <meta name="theme-color" content="#176b4a">
   <meta name="description" content="Veckans matsedel, busstider, väder och skolkalender för Nynässkolan i Gävle.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=6">
@@ -127,6 +127,18 @@
     </footer>
   </main>
 
+  <dialog class="install-dialog" id="install-help" aria-labelledby="install-help-title">
+    <div class="settings-card install-help-card">
+      <div class="dialog-heading"><div><p class="eyebrow">NYNÄSSKOLAN I FICKAN</p><h2 id="install-help-title">Installera som app</h2></div><button class="icon-button" type="button" data-close-install aria-label="Stäng installationshjälpen">×</button></div>
+      <div class="install-steps">
+        <p><strong>iPhone eller iPad</strong></p>
+        <ol><li>Öppna sidan i <strong>Safari</strong>.</li><li>Tryck på <strong>Dela</strong> – fyrkanten med pilen uppåt.</li><li>Välj <strong>Lägg till på hemskärmen</strong>.</li><li>Tryck på <strong>Lägg till</strong>.</li></ol>
+        <p><strong>Android</strong></p>
+        <p>Öppna sidan i Chrome och välj <strong>Installera app</strong> i menyn eller tryck på installationsknappen här.</p>
+      </div>
+      <button class="reset-button" type="button" data-close-install>Stäng</button>
+    </div>
+  </dialog>
   <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
     <form method="dialog" class="settings-card">
       <div class="dialog-heading"><div><p class="eyebrow">ANPASSA</p><h2 id="settings-title">Inställningar</h2></div><button class="icon-button" value="cancel" aria-label="Stäng inställningar">×</button></div>
