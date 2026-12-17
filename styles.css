@@ -356,3 +356,18 @@ button:disabled { opacity: .38; cursor: not-allowed; transform: none !important;
   .day-card { break-inside: avoid; border: 1px solid #bbb; box-shadow: none; }
   .meal-option p { color: #111; }
 }
+
+/* Accessible theme swatches without inline styles */
+.theme-swatch.swatch-forest{background:#eaf2ec}.theme-swatch.swatch-forest i:first-child{background:#176b4a}.theme-swatch.swatch-forest i:last-child{background:#42a477}
+.theme-swatch.swatch-ocean{background:#dceef5}.theme-swatch.swatch-ocean i:first-child{background:#087da8}.theme-swatch.swatch-ocean i:last-child{background:#38b6cf}
+.theme-swatch.swatch-lavender{background:#eae3f5}.theme-swatch.swatch-lavender i:first-child{background:#7054b4}.theme-swatch.swatch-lavender i:last-child{background:#b18ce0}
+.theme-swatch.swatch-sunset{background:#f8e6da}.theme-swatch.swatch-sunset i:first-child{background:#b65c35}.theme-swatch.swatch-sunset i:last-child{background:#ed9b63}
+.theme-swatch.swatch-rose{background:#f5e2e9}.theme-swatch.swatch-rose i:first-child{background:#a64b70}.theme-swatch.swatch-rose i:last-child{background:#e28cab}
+.theme-swatch.swatch-midnight{background:#0a1424}.theme-swatch.swatch-midnight i:first-child{background:#234a72}.theme-swatch.swatch-midnight i:last-child{background:#397eaa}
+.theme-swatch.swatch-vanilla{background:#f4ecdf}.theme-swatch.swatch-vanilla i:first-child{background:#a98562}.theme-swatch.swatch-vanilla i:last-child{background:#d5b894}
+.theme-swatch.swatch-matcha{background:#eaf1df}.theme-swatch.swatch-matcha i:first-child{background:#648c68}.theme-swatch.swatch-matcha i:last-child{background:#a9bd82}
+.theme-swatch.swatch-cherry{background:#f8e9ee}.theme-swatch.swatch-cherry i:first-child{background:#bd7692}.theme-swatch.swatch-cherry i:last-child{background:#e6afc0}
+.theme-swatch.swatch-graphite{background:#141c26}.theme-swatch.swatch-graphite i:first-child{background:#465564}.theme-swatch.swatch-graphite i:last-child{background:#788797}
+.theme-swatch.swatch-sky{background:#e6f3f9}.theme-swatch.swatch-sky i:first-child{background:#4a91b5}.theme-swatch.swatch-sky i:last-child{background:#9bcfe1}
+.theme-swatch.swatch-retro{background:#f9edda}.theme-swatch.swatch-retro i:first-child{background:#b16e4b}.theme-swatch.swatch-retro i:last-child{background:#d8a56c}
+.theme-swatch.swatch-aurora{background:#100e20}.theme-swatch.swatch-aurora i:first-child{background:#49366f}.theme-swatch.swatch-aurora i:last-child{background:#286b83}
