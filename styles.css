@@ -60,7 +60,7 @@ body[data-theme="sky"] .calendar-date{border-radius:50%}
 .theme-choice:hover{transform:translateY(-2px);border-color:var(--green-700)}
 .theme-choice[aria-pressed="true"]{border-color:var(--green-800);background:var(--green-50);box-shadow:0 0 0 2px color-mix(in srgb,var(--green-800) 18%,transparent)}
 .theme-choice:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.theme-swatch{display:flex;flex:0 0 42px;width:42px;height:36px;overflow:hidden;border-radius:10px;border:1px solid rgba(0,0,0,.08);background:var(--swatch-page)}
+.theme-swatch{display:flex;flex:0 0 42px;width:42px;height:36px;overflow:hidden;border-radius:10px;border:1px solid rgba(0,0,0,.08);background:transparent}
 .theme-swatch i{display:block;flex:1}
 .theme-choice-copy{display:grid;min-width:0;gap:1px}
 .theme-choice-copy strong{font-size:11px;line-height:1.3}
