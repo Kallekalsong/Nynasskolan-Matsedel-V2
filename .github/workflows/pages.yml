@@ -102,3 +102,25 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Smoke-test the published GitHub Pages site
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          BASE_URL="${PAGE_URL%/}"
+          curl --fail --silent --show-error --retry 12 --retry-delay 5 --retry-connrefused --retry-all-errors "$PAGE_URL" -o /tmp/published-index.html
+          grep -Fq '<title>Nynässkolan – Matsedel</title>' /tmp/published-index.html
+          for asset in app.js styles.css data/menu.json; do
+            curl --fail --silent --show-error --retry 12 --retry-delay 5 --retry-connrefused --retry-all-errors "$BASE_URL/$asset" -o /tmp/published-asset
+            test -s /tmp/published-asset
+          done
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("/tmp/published-asset").read_text(encoding="utf-8"))
+          assert data.get("status") == "ok"
+          assert data.get("school") == "Nynässkolan"
+          assert data.get("weeks")
+          print(f"Live Pages smoke test passed: {data['school']}, {len(data['weeks'])} weeks.")
+          PY
