@@ -252,7 +252,8 @@ button:disabled { opacity: .38; cursor: not-allowed; transform: none !important;
 }
 @media (max-width: 680px) {
   .header-inner, .page-shell { width: min(100% - 30px, 560px); }
-  .header-inner { min-height: 66px; gap: 10px; }
+  .header-inner { min-height: 66px; gap: 10px; flex-wrap: wrap; padding: 10px 0 7px; }
+  .main-nav { order: 3; flex-basis: 100%; justify-content: space-between; }
   .brand-mark { width: 38px; height: 38px; }
   .main-nav { gap: 1px; overflow-x: auto; scrollbar-width: none; }
   .main-nav::-webkit-scrollbar { display: none; }
@@ -285,8 +286,8 @@ button:disabled { opacity: .38; cursor: not-allowed; transform: none !important;
   .brand-copy small { font-size: 10px; }
   .main-nav a { padding-inline: 6px; font-size: 10px; }
   .header-actions .icon-button { width: 34px; height: 34px; }
-  .section-heading { align-items: flex-start; }
-  .week-controls { flex-wrap: nowrap; }
+  .section-heading:not(.compact-heading) { flex-direction: column; align-items: stretch; gap: 12px; }
+  .week-controls { flex-wrap: nowrap; justify-content: flex-end; }
   #week-select { min-width: 104px; max-width: 116px; padding-inline: 7px; }
   .menu-grid { grid-template-columns: 1fr; }
   .day-card { padding: 15px; }
