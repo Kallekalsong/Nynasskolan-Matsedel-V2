@@ -96,7 +96,7 @@ button:disabled { opacity: .38; cursor: not-allowed; transform: none !important;
   color: #fff; background:
     radial-gradient(circle at 85% 5%, rgba(255,255,255,.25), transparent 28%),
     linear-gradient(115deg, var(--hero-a) 0%, var(--hero-b) 62%, var(--hero-c) 100%);
-  box-shadow: 0 18px 40px rgba(18, 61, 46, .15);
+  box-shadow: 0 18px 40px color-mix(in srgb, var(--hero-a) 28%, transparent);
 }
 .hero::after {
   content: ""; position: absolute; width: 280px; height: 280px; right: 12%; bottom: -205px;
@@ -105,7 +105,8 @@ button:disabled { opacity: .38; cursor: not-allowed; transform: none !important;
 }
 .eyebrow { margin: 0 0 8px; color: #8ac8a2; font-size: 10px; font-weight: 800; letter-spacing: .16em; }
 .hero h1 { margin: 0; font: 800 clamp(30px, 4vw, 46px)/1.12 "Manrope", sans-serif; letter-spacing: -.045em; }
-.hero h1 span { color: #b7e5c4; }
+.hero h1 span { color: rgba(255,255,255,.94); }
+.hero .eyebrow { color: rgba(255,255,255,.76); }
 .hero-subtitle { max-width: 510px; margin: 12px 0 0; color: rgba(255,255,255,.78); font-size: 14px; }
 .hero-note {
   z-index: 1; display: flex; align-items: center; gap: 13px; padding: 14px 17px;
