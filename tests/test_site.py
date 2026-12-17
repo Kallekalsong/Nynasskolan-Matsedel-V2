@@ -43,6 +43,7 @@ class SiteContractTests(unittest.TestCase):
         cls.app_html = (ROOT / "app.html").read_text(encoding="utf-8-sig")
         cls.js = (ROOT / "app.js").read_text(encoding="utf-8")
         cls.css = (ROOT / "styles.css").read_text(encoding="utf-8")
+        cls.sw = (ROOT / "sw.js").read_text(encoding="utf-8")
         cls.data = json.loads((ROOT / "data" / "menu.json").read_text(encoding="utf-8"))
         cls.parser = DocumentParser()
         cls.parser.feed(cls.index)
@@ -114,6 +115,12 @@ class SiteContractTests(unittest.TestCase):
             self.assertIn(f'"{theme}"', self.js)
         self.assertEqual(self.index, self.app_html)
         self.assertEqual(self.index.count('class="theme-choice"'), 13)
+
+    def test_service_worker_refreshes_menu_data_before_using_offline_copy(self):
+        self.assertIn('const CACHE = "nynas-v2-shell-v6";', self.sw)
+        self.assertIn('url.pathname.endsWith("/data/menu.json")', self.sw)
+        self.assertIn('fetch(request, { cache: "no-store" })', self.sw)
+        self.assertIn('if (cached) return cached;', self.sw)
 
     def test_bus_schedule_is_present(self):
         for time in ("15:40", "15:10", "15:20"):
