@@ -1,16 +1,21 @@
 {
+  "id": "./",
   "name": "Nynässkolan Matsedel",
   "short_name": "Nynässkolan",
+  "description": "Matsedel, busstider, väder och skolkalender för Nynässkolan.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#f2f7f2",
   "theme_color": "#176b4a",
+  "categories": ["education", "food"],
   "icons": [
     {
-      "src": "./favicon.png",
-      "sizes": "64x64",
-      "type": "image/png"
+      "src": "./app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
     }
   ]
 }
