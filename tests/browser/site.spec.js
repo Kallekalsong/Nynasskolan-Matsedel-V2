@@ -131,8 +131,12 @@ test("navigation and settings are keyboard accessible", async ({ page }) => {
 test("page passes WCAG 2.1 AA automated accessibility checks", async ({ page }) => {
   const AxeBuilder = require("@axe-core/playwright").default;
   await page.goto("/");
-  const results = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
-    .analyze();
-  expect(results.violations).toEqual([]);
+  const axe = new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]);
+  const lightResults = await axe.analyze();
+  expect(lightResults.violations).toEqual([]);
+  await page.locator("#settings-open").click();
+  await page.locator("#dark-mode").check();
+  await page.locator("#settings-dialog [value='cancel']").click();
+  const darkResults = await axe.analyze();
+  expect(darkResults.violations).toEqual([]);
 });
