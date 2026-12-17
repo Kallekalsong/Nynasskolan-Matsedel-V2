@@ -1,56 +1,46 @@
 # Nynässkolan Matsedel V2
 
-Veckomeny för Nynässkolan med integration till Skolmatens API.
+En snabb, responsiv och tillgänglig matsedel för Nynässkolan i Gävle.
 
 ## Funktioner
 
-- 📅 Veckomeny från Skolmaten.se
-- 🌤️ Väderinformation för dagen
-- 🚌 Bussavgångstider
-- 📱 Responsiv design (mobil och desktop)
-- 🎨 Grön brandfärg (#176b4a)
+- Aktuell veckomeny och publicerade kommande veckor från Skolmaten.
+- Veckoväljare med föregående/nästa vecka.
+- Eftermiddagsbussar: måndag 15:40, tisdag 15:40, onsdag 15:10, torsdag 15:20 och fredag 15:20.
+- Väderprognos för Gävle via Open-Meteo.
+- Månadskalender med kända studiedagar 7–8 januari 2027.
+- Ljust/mörkt läge, större text, utskriftsläge och tangentbordsvänlig navigation.
 
-## Installation
+## Lokal utveckling
 
-### För produktion (standalone HTML):
-
-Eftersom detta är en statisk hemsida med Server-Side Rendering, behöver du **inte** köra servern i production. Endast `app.html` behövs för distribution via GitHub Pages.
-
-### Utveckling:
+Kräver Python 3 och Node.js.
 
 ```bash
-npm install  # Installera dependencies
-node server-final.js  # Starta proxy-server på port 3001
+npm start
 ```
 
-## Projektstruktur
+Öppna http://localhost:3001/.
 
-```
-nynasskolan-matsedel-v2/
-├── app.html              # Huvud HTML (entry point)
-├── app.js                # Applikationslogik
-├── styles.css            # CSS-stilar
-├── server-final.js       # Proxy-server för development
-├── package.json          # Dependencies och scripts
-└── data/
-    └── menu_fixed.json   # Produktionsmenydata
+## Tester
+
+```bash
+npm test
 ```
 
-## GitHub Pages Deployment
+Testerna kontrollerar JavaScript-syntax, HTML-struktur och ID:n, lokala resurser, CSS-variabler/responsiva regler samt menyfilens struktur och ISO-veckor.
 
-Denna repo är avsedd att publiceras som ett separat GitHub Pages-repository.
+## Publicering
 
-### Konfiguration:
+GitHub Actions testar sidan och publicerar endast produktionsfilerna från `dist/` till GitHub Pages. En schemalagd körning hämtar menydata från Skolmaten varje timme och publicerar den efter godkända tester.
 
-- **Repository**: `Nynasskolan-Matsedel-V2` (privat, blir public på Github Pages)
-- **Branch**: `main` (eller `master`)
-- **Pages-källa**: Root av main-branch (`/`)
-- **Distribution**: Static HTML via GitHub Pages
+Menyhämtningen använder `scripts/fetch_menu.py`. Den genererade `data/menu.json` är en statisk fil, så själva webbplatsen behöver ingen backend eller lokal server i produktion.
 
-## Övning
+## Filer
 
-Serveren används i development-miljö för att servera `app.html` från rotvägen och hantera API-calls med CORS. För production/GitHub Pages är endast `app.html` nödvändig - sidan renderas direkt i webbläsaren.
-
-## Version
-
-V2 - Green theme with Skolmaten integration
+- `index.html` – GitHub Pages entry point.
+- `app.html` – samma applikationsskal för lokal utveckling.
+- `app.js` – meny, väder, kalender och inställningar.
+- `styles.css` – responsiv design och utskriftsregler.
+- `data/menu.json` – senast hämtade matsedel.
+- `scripts/fetch_menu.py` – uppdaterar menydata.
+- `tests/` – offline-tester.
