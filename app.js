@@ -107,7 +107,9 @@
     week.days.forEach((day) => {
       const date = localDate(day.date);
       const card = document.createElement("article");
-      card.className = "day-card";
+      const todayKey = new Date().toLocaleDateString("sv-SE");
+      const isToday = day.date === todayKey;
+      card.className = isToday ? "day-card is-today" : "day-card";
       const header = document.createElement("div");
       header.className = "day-card-header";
       const dayName = document.createElement("h3");
@@ -116,9 +118,13 @@
       dayDate.dateTime = day.date;
       dayDate.textContent = date.toLocaleDateString("sv-SE", { day: "numeric", month: "short" });
       header.append(dayName, dayDate);
+      if (isToday) {
+        const todayBadge = document.createElement("span");
+        todayBadge.className = "today-badge";
+        todayBadge.textContent = "IDAG";
+        header.append(todayBadge);
+      }
       card.append(header);
-      if(day.meals?.length&&!day.cancelled){const photo=document.createElement("div");photo.className="meal-photo";const name=(day.meals[0].name||"").toLowerCase();const choices=[[["soppa"],"https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80","Soppa"],[["pasta","lasagne"],"https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=800&q=80","Pasta"],[["fisk","lax"],"https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80","Fisk"],[["gryta","curry","wok"],"https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80","Gryta"],[["pizza"],"https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80","Pizza"],[["burgare"],"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80","Burgare"]];const match=choices.find(([keys])=>keys.some(key=>name.includes(key)));const chosen=match||[[],"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80","Dagens lunch"];photo.style.backgroundImage='linear-gradient(0deg,rgba(0,0,0,.4),transparent),url("'+chosen[1]+'")';photo.setAttribute("role","img");photo.setAttribute("aria-label",chosen[2]);card.append(photo);}
-
 
       const nonTeachingEvent = eventsForDate(day.date).find((event) =>
         ["holiday", "study", "day-off"].includes(event.type));
