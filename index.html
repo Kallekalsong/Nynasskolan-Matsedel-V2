@@ -5,7 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#176b4a">
   <meta name="description" content="Veckans matsedel, busstider, väder och skolkalender för Nynässkolan i Gävle.">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=6">\n  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=6">\n  <link rel="apple-touch-icon" href="favicon.png?v=6">\n  <title>Nynässkolan – Matsedel</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=6">
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=6">
+  <link rel="apple-touch-icon" href="favicon.png?v=6">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>Nynässkolan – Matsedel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -26,7 +30,7 @@
         <a href="#weather">Väder</a>
         <a href="#calendar">Kalender</a>
       </nav>
-      <div class="header-actions">
+      <div class="header-actions"><button class="install-button" id="install-app" type="button" hidden>＋ Installera app</button>
         <button class="icon-button" id="settings-open" type="button" aria-label="Öppna inställningar" title="Inställningar">⚙</button>
       </div>
     </div>
@@ -43,6 +47,7 @@
         <span class="hero-note-icon" aria-hidden="true">🥗</span>
         <span><strong>En bra skoldag</strong><small>Börjar med en bra lunch.</small></span>
       </div>
+    <div class="smart-strip"><article class="smart-card"><span>🎉</span><div><small>NÄSTA LOV</small><strong id="countdown-title">Räknar…</strong><p id="countdown-value"></p></div></article><article class="smart-card"><span>📅</span><div><small>IDAG</small><strong id="today-title">Välkommen!</strong><p id="today-subtitle"></p></div></article></div>
     </section>
 
     <section class="panel menu-panel" id="menu" aria-labelledby="menu-title">
@@ -71,7 +76,7 @@
         <span class="section-icon" aria-hidden="true">🚌</span>
       </div>
       <p class="section-description">Eftermiddagsbuss från Nynässkolan.</p>
-      <div class="bus-grid" id="bus-times">
+      <div class="bus-alert" id="bus-alert" role="status"><span>🚌</span><strong id="bus-alert-text">Räknar ut nästa buss…</strong></div><div class="bus-grid" id="bus-times">
         <div class="bus-time"><span>Måndag</span><strong>15:40</strong></div>
         <div class="bus-time"><span>Tisdag</span><strong>15:40</strong></div>
         <div class="bus-time"><span>Onsdag</span><strong>15:10</strong></div>

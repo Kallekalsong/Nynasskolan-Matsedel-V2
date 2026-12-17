@@ -75,7 +75,7 @@ jobs:
       - name: Prepare clean production site
         run: |
           mkdir -p dist/data
-          cp index.html app.js styles.css dist/
+          cp index.html app.js styles.css manifest.webmanifest sw.js favicon.svg favicon.png dist/
           cp data/menu.json dist/data/menu.json
 
       - name: Configure GitHub Pages

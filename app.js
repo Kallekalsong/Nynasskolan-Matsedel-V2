@@ -117,6 +117,8 @@
       dayDate.textContent = date.toLocaleDateString("sv-SE", { day: "numeric", month: "short" });
       header.append(dayName, dayDate);
       card.append(header);
+      if(day.meals?.length&&!day.cancelled){const photo=document.createElement("div");photo.className="meal-photo";const name=(day.meals[0].name||"").toLowerCase();const choices=[[["soppa"],"https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=80","Soppa"],[["pasta","lasagne"],"https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=800&q=80","Pasta"],[["fisk","lax"],"https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80","Fisk"],[["gryta","curry","wok"],"https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80","Gryta"],[["pizza"],"https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80","Pizza"],[["burgare"],"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80","Burgare"]];const match=choices.find(([keys])=>keys.some(key=>name.includes(key)));const chosen=match||[[],"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80","Dagens lunch"];photo.style.backgroundImage='linear-gradient(0deg,rgba(0,0,0,.4),transparent),url("'+chosen[1]+'")';photo.setAttribute("role","img");photo.setAttribute("aria-label",chosen[2]);card.append(photo);}
+
 
       const nonTeachingEvent = eventsForDate(day.date).find((event) =>
         ["holiday", "study", "day-off"].includes(event.type));
@@ -160,6 +162,9 @@
     $("menu-updated").textContent = `Vecka ${week.week} · ${first.toLocaleDateString("sv-SE", { day: "numeric", month: "short" })}–${last.toLocaleDateString("sv-SE", { day: "numeric", month: "short" })}`;
   }
 
+  function updateSmartHome(){const now=new Date();const key=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");$("today-title").textContent=now.getHours()<10?"God morgon!":now.getHours()<17?"Ha en fin skoldag!":"Trevlig eftermiddag!";$("today-subtitle").textContent=now.toLocaleDateString("sv-SE",{weekday:"long",day:"numeric",month:"long"});const next=SCHOOL_EVENTS.filter(e=>e.type==="holiday"&&(e.start||e.date)>=key).sort((x,y)=>(x.start||x.date).localeCompare(y.start||y.date))[0];if(next){const start=localDate(next.start||next.date);const days=Math.max(0,Math.ceil((start-localDate(key))/86400000));$("countdown-title").textContent=next.title;$("countdown-value").textContent=days===0?"Börjar idag!":days===1?"Imorgon":days+" dagar kvar";}}
+  function updateBusAlert(){const now=new Date(),weekday=now.getDay(),box=$("bus-alert");if(weekday===0||weekday===6){box.className="bus-alert is-quiet";$("bus-alert-text").textContent="Ingen skolbuss idag – se veckans tider.";return;}const time=BUS_TIMES[weekday-1][1],parts=time.split(":").map(Number),departure=new Date(now.getFullYear(),now.getMonth(),now.getDate(),parts[0],parts[1]),mins=Math.round((departure-now)/60000);box.className="bus-alert";$("bus-alert-text").textContent=mins>30?"Nästa buss "+time+" · "+Math.floor(mins/60)+" h "+mins%60+" min kvar.":mins>15?"Bussen går snart – "+time+", om "+mins+" minuter.":mins>=0?"Dags att göra sig redo! Bussen går "+time+".":"Dagens buss ("+time+") har gått.";if(mins<=30&&mins>=0)box.classList.add(mins<=15?"is-now":"is-soon");}
+  function setupPWA(){const button=$("install-app");window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();state.installPrompt=event;button.hidden=false;});button.addEventListener("click",async()=>{if(!state.installPrompt)return;state.installPrompt.prompt();await state.installPrompt.userChoice;state.installPrompt=null;button.hidden=true;});if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(error=>console.warn("PWA:",error)));}
   async function loadMenu() {
     try {
       const response = await fetch(MENU_URL, { cache: "no-store", headers: { Accept: "application/json" } });
@@ -410,6 +415,7 @@
     bindEvents();
     applySettings();
     renderCalendar();
+    updateSmartHome(); updateBusAlert(); window.setInterval(updateBusAlert,30000); setupPWA();
     renderBusTimes();
     loadMenu();
     loadWeather();

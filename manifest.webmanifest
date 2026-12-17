@@ -1,0 +1,16 @@
+{
+  "name": "Nynässkolan Matsedel",
+  "short_name": "Nynässkolan",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f7f2",
+  "theme_color": "#176b4a",
+  "icons": [
+    {
+      "src": "./favicon.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    }
+  ]
+}
