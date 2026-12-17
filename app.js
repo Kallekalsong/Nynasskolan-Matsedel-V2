@@ -463,7 +463,9 @@
       renderCalendar();
     });
     $("print-menu").addEventListener("click", () => window.print());
-    $("settings-open").addEventListener("click", () => $("settings-dialog").showModal());\n    document.querySelectorAll("[data-close-install]").forEach((button) => button.addEventListener("click", () => $("install-help").close()));\n    $("install-help").addEventListener("click", (event) => { if (event.target === $("install-help")) $("install-help").close(); });
+    $("settings-open").addEventListener("click", () => $("settings-dialog").showModal());
+    document.querySelectorAll("[data-close-install]").forEach((button) => button.addEventListener("click", () => $("install-help").close()));
+    $("install-help").addEventListener("click", (event) => { if (event.target === $("install-help")) $("install-help").close(); });
     $("theme-select").addEventListener("change", saveSettings);
     $("theme-picker").addEventListener("click", (event) => {
       const choice = event.target.closest("[data-theme-choice]");
