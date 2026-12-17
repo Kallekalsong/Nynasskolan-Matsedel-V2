@@ -39,7 +39,6 @@ jobs:
           python-version: "3.12"
 
       - name: Refresh menu from Skolmaten
-        if: github.event_name != 'push'
         run: python scripts/fetch_menu.py
 
       - name: Install browser test dependencies
@@ -73,7 +72,6 @@ jobs:
           PY
 
       - name: Commit refreshed menu
-        if: github.event_name != 'push'
         run: |
           if ! git diff --quiet -- data/menu.json; then
             git config user.name "github-actions[bot]"
