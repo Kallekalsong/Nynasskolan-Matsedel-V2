@@ -100,7 +100,19 @@
         </div>
         <p class="calendar-month" id="calendar-month" aria-live="polite"></p>
         <div class="calendar-grid" id="calendar-grid" role="group" aria-label="Månadskalender"></div>
-        <div class="calendar-legend"><span class="legend-dot"></span><span>Studiedag</span></div>
+        <div class="calendar-legend">
+          <span><i class="legend-dot holiday"></i>Lov</span>
+          <span><i class="legend-dot study"></i>Studiedag</span>
+          <span><i class="legend-dot term"></i>Terminsstart/slut</span>
+        </div>
+        <div class="calendar-selection" id="calendar-selection" aria-live="polite">
+          <strong>Tryck på ett datum</strong><span>Se om det finns något särskilt i skolan.</span>
+        </div>
+        <div class="calendar-upcoming-wrap">
+          <h3>Kommande skoldagar & lov</h3>
+          <div class="calendar-upcoming" id="calendar-upcoming"></div>
+        </div>
+        <p class="calendar-source">Datum enligt <a href="https://www.gavle.se/utbildning-och-barnomsorg/grundskola-och-anpassad-grundskola/lov-ledigheter-och-franvaro-inom-grundskola-och-anpassad-grundskola/lasarsdata/" target="_blank" rel="noopener noreferrer">Gävle kommun</a>. Lokala studiedagar kan tillkomma.</p>
       </section>
     </div>
 
