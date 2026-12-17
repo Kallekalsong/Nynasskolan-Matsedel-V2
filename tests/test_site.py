@@ -102,6 +102,19 @@ class SiteContractTests(unittest.TestCase):
                 self.assertEqual((iso.year, iso.week), (int(week["year"]), int(week["week"])))
                 self.assertIsInstance(day.get("meals"), list)
 
+    def test_theme_gallery_has_thirteen_complete_palettes(self):
+        themes = {
+            "forest", "ocean", "lavender", "sunset", "rose", "midnight",
+            "vanilla", "matcha", "cherry", "graphite", "sky", "retro", "aurora",
+        }
+        for theme in themes:
+            self.assertIn(f'data-theme="{theme}"', self.css)
+            self.assertIn(f'data-theme-choice="{theme}"', self.index)
+            self.assertIn(f'swatch-{theme}', self.css)
+            self.assertIn(f'"{theme}"', self.js)
+        self.assertEqual(self.index, self.app_html)
+        self.assertEqual(self.index.count('class="theme-choice"'), 13)
+
     def test_bus_schedule_is_present(self):
         for time in ("15:40", "15:10", "15:20"):
             self.assertIn(time, self.js)
