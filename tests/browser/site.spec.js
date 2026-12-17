@@ -84,10 +84,10 @@ test("settings open, save, persist and reset", async ({ page }) => {
   await expect(page.locator("body")).toHaveAttribute("data-theme", "forest");
   await expect(page.locator("body")).toHaveAttribute("data-font-size", "normal");
 });
-test("all six themes change page, hero, panel and card appearance", async ({ page }) => {
+test("all thirteen themes change page, hero, panel and card appearance", async ({ page }) => {
   await page.goto("/");
   await page.locator("#settings-open").click();
-  const themes = ["forest", "ocean", "lavender", "sunset", "rose", "midnight"];
+  const themes = ["forest", "ocean", "lavender", "sunset", "rose", "midnight", "vanilla", "matcha", "cherry", "graphite", "sky", "retro", "aurora"];
   const appearances = [];
   for (const theme of themes) {
     await page.locator("#theme-select").selectOption(theme);
@@ -99,9 +99,9 @@ test("all six themes change page, hero, panel and card appearance", async ({ pag
       accent: getComputedStyle(document.body).getPropertyValue("--green-800").trim()
     })));
   }
-  expect(new Set(appearances.map(item => item.page)).size).toBe(6);
-  expect(new Set(appearances.map(item => item.hero)).size).toBe(6);
-  expect(new Set(appearances.map(item => item.accent)).size).toBe(6);
+  expect(new Set(appearances.map(item => item.page)).size).toBe(13);
+  expect(new Set(appearances.map(item => item.hero)).size).toBe(13);
+  expect(new Set(appearances.map(item => item.accent)).size).toBe(13);
   expect(appearances.every(item => item.panel.includes("linear-gradient") && item.card.includes("linear-gradient"))).toBeTruthy();
 });
 
@@ -188,4 +188,18 @@ test("capture mobile and desktop screenshots for visual review", async ({ page }
       fullPage: true
     });
   }
+});
+
+test("theme gallery shows thirteen previews and selection is saved", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#settings-open").click();
+  await expect(page.locator(".theme-choice")).toHaveCount(13);
+  const aurora = page.locator('[data-theme-choice="aurora"]');
+  await aurora.click();
+  await expect(page.locator("body")).toHaveAttribute("data-theme", "aurora");
+  await expect(aurora).toHaveAttribute("aria-pressed", "true");
+  await page.reload();
+  await expect(page.locator("body")).toHaveAttribute("data-theme", "aurora");
+  await page.locator("#settings-open").click();
+  await expect(page.locator('[data-theme-choice="aurora"]')).toHaveAttribute("aria-pressed", "true");
 });
