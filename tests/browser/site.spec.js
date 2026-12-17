@@ -127,3 +127,12 @@ test("navigation and settings are keyboard accessible", async ({ page }) => {
   await page.keyboard.press("Enter");
   await expect(page.locator("#main")).toBeFocused();
 });
+
+test("page passes WCAG 2.1 AA automated accessibility checks", async ({ page }) => {
+  const AxeBuilder = require("@axe-core/playwright").default;
+  await page.goto("/");
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  expect(results.violations).toEqual([]);
+});
