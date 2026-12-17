@@ -64,16 +64,16 @@ test("settings open, save, persist and reset", async ({ page }) => {
   await page.goto("/");
   await page.locator("#settings-open").click();
   await expect(page.locator("#settings-dialog")).toBeVisible();
-  await page.locator("#dark-mode").check();
+  await page.locator("#theme-select").selectOption("midnight");
   await page.locator("#font-size").selectOption("large");
-  await expect(page.locator("body")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("body")).toHaveAttribute("data-theme", "midnight");
   await expect(page.locator("body")).toHaveAttribute("data-font-size", "large");
   await page.reload();
-  await expect(page.locator("body")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("body")).toHaveAttribute("data-theme", "midnight");
   await expect(page.locator("body")).toHaveAttribute("data-font-size", "large");
   await page.locator("#settings-open").click();
   await page.locator("#reset-settings").click();
-  await expect(page.locator("body")).toHaveAttribute("data-theme", "light");
+  await expect(page.locator("body")).toHaveAttribute("data-theme", "forest");
   await expect(page.locator("body")).toHaveAttribute("data-font-size", "normal");
 });
 
@@ -137,7 +137,7 @@ test("page passes WCAG 2.1 AA automated accessibility checks", async ({ page }) 
   const lightResults = await axe.analyze();
   expect(lightResults.violations).toEqual([]);
   await page.locator("#settings-open").click();
-  await page.locator("#dark-mode").check();
+  await page.locator("#theme-select").selectOption("midnight");
   await page.locator("#settings-dialog [value='cancel']").click();
   const darkResults = await axe.analyze();
   expect(darkResults.violations).toEqual([]);
