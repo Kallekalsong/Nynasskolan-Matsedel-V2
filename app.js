@@ -240,7 +240,9 @@
   }
 
   function eventsForDate(key) {
-    return SCHOOL_EVENTS.filter((event) => key >= event.start && key <= (event.end || event.date || event.start) && (!event.date || key === event.date));
+    return SCHOOL_EVENTS.filter((event) => event.date
+      ? key === event.date
+      : key >= event.start && key <= (event.end || event.start));
   }
 
   function renderCalendar() {
@@ -308,7 +310,7 @@
     }
     const upcoming = SCHOOL_EVENTS
       .filter((event) => (event.end || event.date || event.start) >= todayKey)
-      .sort((a, b) => a.start.localeCompare(b.start))
+      .sort((a, b) => (a.start || a.date).localeCompare(b.start || b.date))
       .slice(0, 4);
     const list = $("calendar-upcoming");
     list.replaceChildren();
