@@ -10,6 +10,9 @@
   --muted: #64736a;
   --surface: #ffffff;
   --surface-soft: #f7faf8;
+  --surface-2: #eef4f0;
+  --accent: var(--green-800);
+  --accent-soft: var(--green-100);
   --page: #f2f6f3;
   --line: #e1e9e3;
   --warning: #8a5a16;
