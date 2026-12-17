@@ -233,7 +233,6 @@
     ["Mån", "Tis", "Ons", "Tor", "Fre", "Lör", "Sön"].forEach((label) => {
       const heading = document.createElement("span");
       heading.className = "calendar-weekday";
-      heading.setAttribute("role", "columnheader");
       heading.textContent = label;
       grid.append(heading);
     });
@@ -249,7 +248,6 @@
       const event = SCHOOL_DAYS[key];
       const cell = document.createElement("span");
       cell.className = "calendar-date";
-      cell.setAttribute("role", "gridcell");
       cell.textContent = String(day);
       if (date.toDateString() === today.toDateString()) {
         cell.classList.add("is-today");
