@@ -42,3 +42,12 @@ jobs:
 
       - name: Run real Chromium browser tests
         run: npm run test:browser
+
+      - name: Save screenshots for visual review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v2-visual-review
+          path: test-results/visual-review/*.png
+          if-no-files-found: ignore
+          retention-days: 7
