@@ -463,3 +463,7 @@ body[data-theme="retro"] .calendar-date.is-today,body[data-theme="retro"] .calen
 .setting-row{padding:10px 0 12px}
 #theme-count{padding:5px 9px;border-radius:999px;background:var(--green-100);color:var(--green-900);font-size:11px;font-weight:800}
 @media(max-width:390px){.theme-choice{min-height:66px}.theme-swatch{flex-basis:48px;width:48px;height:40px}}
+
+/* Keep the retro paper look while ensuring the card surfaces have a real gradient. */
+body[data-theme="retro"] .panel{background:linear-gradient(145deg,#fffaf0 0%,#fff0cf 100%)}
+body[data-theme="retro"] .day-card{background:linear-gradient(155deg,#fffbed 0%,#f9e5b7 100%)}
