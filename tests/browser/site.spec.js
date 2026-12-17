@@ -140,3 +140,21 @@ test("page passes WCAG 2.1 AA automated accessibility checks", async ({ page }) 
   const darkResults = await axe.analyze();
   expect(darkResults.violations).toEqual([]);
 });
+
+test("capture mobile and desktop screenshots for visual review", async ({ page }) => {
+  const fs = require("node:fs");
+  fs.mkdirSync("test-results/visual-review", { recursive: true });
+  for (const viewport of [
+    { width: 390, height: 844, name: "mobile-390" },
+    { width: 1366, height: 900, name: "desktop-1366" }
+  ]) {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    await page.goto("/");
+    await expect(page.locator(".day-card")).toHaveCount(5);
+    await expect(page.locator(".forecast-day")).toHaveCount(5);
+    await page.screenshot({
+      path: `test-results/visual-review/${viewport.name}.png`,
+      fullPage: true
+    });
+  }
+});
