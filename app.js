@@ -56,7 +56,7 @@
 
   function chooseInitialWeek() {
     const current = isoWeek(new Date());
-    const sharedWeek = location.hash.match(/(?:^#|&)week=(\\d{4})-W(\\d{2})/);
+    const sharedWeek = location.hash.match(/(?:^#|&)week=(\d{4})-W(\d{2})/);
     if (sharedWeek) {
       const sharedIndex = state.weeks.findIndex((week) =>
         Number(week.year) === Number(sharedWeek[1]) && Number(week.week) === Number(sharedWeek[2])
