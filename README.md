@@ -5,7 +5,7 @@ En snabb, responsiv och tillgänglig matsedel för Nynässkolan i Gävle.
 ## Funktioner
 
 - Aktuell veckomeny och publicerade kommande veckor från Skolmaten.
-- Veckoväljare med föregående/nästa vecka.
+- Veckoväljare, föregående/nästa vecka och delbara veckolänkar.
 - Eftermiddagsbussar: måndag 15:40, tisdag 15:40, onsdag 15:10, torsdag 15:20 och fredag 15:20.
 - Väderprognos för Gävle via Open-Meteo.
 - Månadskalender med kända studiedagar 7–8 januari 2027.
@@ -25,15 +25,19 @@ npm start
 
 ```bash
 npm test
+npm run test:browser
 ```
 
-Testerna kontrollerar JavaScript-syntax, HTML-struktur och ID:n, lokala resurser, CSS-variabler/responsiva regler samt menyfilens struktur och ISO-veckor.
+- Statiska tester kontrollerar HTML-struktur, unika ID:n, lokala resurser, CSS-variabler, responsiva regler och menydata.
+- Chromium-tester kontrollerar menyinläsning, veckonavigering, väder, kalender, inställningar, felhantering, utskrift, tangentbord och delbara länkar.
+- Responsiviteten testas vid 320, 375, 390, 768, 1366 och 1920 pixlar.
+- axe-core kontrollerar WCAG 2.1 AA i ljust och mörkt tema.
 
-## Publicering
+## Publicering och data
 
-GitHub Actions testar sidan och publicerar endast produktionsfilerna från `dist/` till GitHub Pages. En schemalagd körning hämtar menydata från Skolmaten varje timme och publicerar den efter godkända tester.
+GitHub Actions testar sidan och publicerar endast produktionsfilerna från `dist/` till GitHub Pages. Vid publicering och schemalagda körningar hämtas menydata från Skolmaten. Den nya datan valideras och sparas innan webbplatsen publiceras.
 
-Menyhämtningen använder `scripts/fetch_menu.py`. Den genererade `data/menu.json` är en statisk fil, så själva webbplatsen behöver ingen backend eller lokal server i produktion.
+Menyhämtningen använder `scripts/fetch_menu.py`. Den genererade `data/menu.json` är en statisk fil, så webbplatsen behöver ingen backend i produktion.
 
 ## Filer
 
@@ -43,4 +47,4 @@ Menyhämtningen använder `scripts/fetch_menu.py`. Den genererade `data/menu.jso
 - `styles.css` – responsiv design och utskriftsregler.
 - `data/menu.json` – senast hämtade matsedel.
 - `scripts/fetch_menu.py` – uppdaterar menydata.
-- `tests/` – offline-tester.
+- `tests/` – offline- och webbläsartester.
