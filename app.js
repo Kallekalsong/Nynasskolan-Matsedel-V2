@@ -336,15 +336,17 @@
   function applySettings() {
     let settings = {};
     try { settings = JSON.parse(localStorage.getItem("nynas-v2-settings") || "{}"); } catch { /* ignore invalid stored settings */ }
-    document.body.dataset.theme = settings.darkMode ? "dark" : "light";
+    const allowedThemes = ["forest", "ocean", "lavender", "sunset", "rose", "midnight"];
+    const theme = allowedThemes.includes(settings.theme) ? settings.theme : (settings.darkMode ? "midnight" : "forest");
+    document.body.dataset.theme = theme;
     document.body.dataset.fontSize = settings.fontSize === "large" ? "large" : "normal";
-    $("dark-mode").checked = Boolean(settings.darkMode);
+    $("theme-select").value = theme;
     $("font-size").value = settings.fontSize === "large" ? "large" : "normal";
   }
 
   function saveSettings() {
-    const settings = { darkMode: $("dark-mode").checked, fontSize: $("font-size").value };
-    document.body.dataset.theme = settings.darkMode ? "dark" : "light";
+    const settings = { theme: $("theme-select").value, fontSize: $("font-size").value };
+    document.body.dataset.theme = settings.theme;
     document.body.dataset.fontSize = settings.fontSize;
     try { localStorage.setItem("nynas-v2-settings", JSON.stringify(settings)); } catch { /* storage may be disabled */ }
   }
@@ -372,10 +374,10 @@
     });
     $("print-menu").addEventListener("click", () => window.print());
     $("settings-open").addEventListener("click", () => $("settings-dialog").showModal());
-    $("dark-mode").addEventListener("change", saveSettings);
+    $("theme-select").addEventListener("change", saveSettings);
     $("font-size").addEventListener("change", saveSettings);
     $("reset-settings").addEventListener("click", () => {
-      $("dark-mode").checked = false;
+      $("theme-select").value = "forest";
       $("font-size").value = "normal";
       saveSettings();
     });
