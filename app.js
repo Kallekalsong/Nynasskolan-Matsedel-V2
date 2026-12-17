@@ -35,7 +35,7 @@
   const MONTHS = new Intl.DateTimeFormat("sv-SE", { month: "long", year: "numeric" });
   const WEEKDAY = new Intl.DateTimeFormat("sv-SE", { weekday: "long" });
   const SHORT_WEEKDAY = new Intl.DateTimeFormat("sv-SE", { weekday: "short" });
-  const state = { weeks: [], selectedWeek: 0, calendarDate: new Date(), weatherBusy: false };
+  const state = { weeks: [], selectedWeek: 0, calendarDate: new Date(), weatherBusy: false, installPrompt: null };
 
   const $ = (id) => document.getElementById(id);
   const localDate = (iso) => {
@@ -200,7 +200,42 @@
       : "Dagens buss (" + time + ") har gått.";
     if (mins <= 30 && mins >= 0) box.classList.add(mins <= 15 ? "is-now" : "is-soon");
   }
-  function setupPWA(){const button=$("install-app");window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();state.installPrompt=event;button.hidden=false;});button.addEventListener("click",async()=>{if(!state.installPrompt)return;state.installPrompt.prompt();await state.installPrompt.userChoice;state.installPrompt=null;button.hidden=true;});if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(error=>console.warn("PWA:",error)));}
+  function setupPWA() {
+    const button = $("install-app");
+    const help = $("install-help");
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    button.hidden = isStandalone;
+
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      state.installPrompt = event;
+      button.hidden = false;
+      button.textContent = "＋ Installera app";
+    });
+
+    button.addEventListener("click", async () => {
+      if (state.installPrompt) {
+        state.installPrompt.prompt();
+        const choice = await state.installPrompt.userChoice;
+        state.installPrompt = null;
+        if (choice && choice.outcome === "accepted") button.hidden = true;
+        return;
+      }
+      if (help && typeof help.showModal === "function") help.showModal();
+    });
+
+    window.addEventListener("appinstalled", () => {
+      state.installPrompt = null;
+      button.hidden = true;
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+          .catch((error) => console.warn("PWA:", error));
+      });
+    }
+  }
   async function loadMenu() {
     try {
       const response = await fetch(MENU_URL, { cache: "no-store", headers: { Accept: "application/json" } });
@@ -428,7 +463,7 @@
       renderCalendar();
     });
     $("print-menu").addEventListener("click", () => window.print());
-    $("settings-open").addEventListener("click", () => $("settings-dialog").showModal());
+    $("settings-open").addEventListener("click", () => $("settings-dialog").showModal());\n    document.querySelectorAll("[data-close-install]").forEach((button) => button.addEventListener("click", () => $("install-help").close()));\n    $("install-help").addEventListener("click", (event) => { if (event.target === $("install-help")) $("install-help").close(); });
     $("theme-select").addEventListener("change", saveSettings);
     $("theme-picker").addEventListener("click", (event) => {
       const choice = event.target.closest("[data-theme-choice]");
