@@ -3,17 +3,17 @@ node_modules/
 npm-debug.log*
 package-lock.json
 
-# Production data only
+# Keep the published menu data in version control
 data/*.json
-# Exception: Production menu data (required for build)
-data/menu_fixed.json
+!data/menu.json
+!data/menu_fixed.json
 
-# Test results and screenshots
+# Test results and local screenshots
 test-results/
 screenshots/
-*.png  # Exclude debug screenshots (keep production if needed)
+*.png
 
-# IDE / Editors
+# IDE / editors
 .vscode/
 .idea/
 .DS_Store
