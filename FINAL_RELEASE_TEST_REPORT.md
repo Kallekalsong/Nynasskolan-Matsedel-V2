@@ -16,17 +16,17 @@
 
 ## Live-publicering
 
-- GitHub Actions hämtade menydata live från Skolmaten.
-- Menydata validerades för Nynässkolan, fem dagar och fyra publicerade veckor.
+- GitHub Actions hämtar menydata live från Skolmaten före varje publicering.
+- Menydata valideras för Nynässkolan och paketeras direkt i produktionsbygget.
 - GitHub Pages-konfiguration, uppladdning och publicering slutfördes utan fel.
-- Efter publicering verifierade ett separat smoke-test den riktiga Pages-adressen samt att HTML, JavaScript, CSS och `data/menu.json` gick att hämta.
-- Den publicerade menyn hade hämtningstid 17 december 2026 14:44:24 UTC.
+- Ett separat smoke-test hämtade den riktiga Pages-adressen samt HTML, JavaScript, CSS och `data/menu.json`; samtliga kontroller godkändes.
+- Den senaste produktionsversionen har både lyckad deploy och lyckad livekontroll.
 
-**Publiceringskörning:** https://github.com/Kallekalsong/Nynasskolan-Matsedel-V2/actions/runs/50079209300  
-**GitHub Pages deploy:** https://github.com/Kallekalsong/Nynasskolan-Matsedel-V2/actions/runs/50079821172
+**Publiceringskörning:** https://github.com/Kallekalsong/Nynasskolan-Matsedel-V2/actions/runs/50080640125  
+**GitHub Pages deploy:** https://github.com/Kallekalsong/Nynasskolan-Matsedel-V2/actions/runs/50080636137
 
 ## Automatisk drift
 
 GitHub Actions uppdaterar menyn varje timme vid minut 17. Varje publicering hämtar och validerar menydata, kör statiska tester och Chromium/WCAG-tester, bygger en ren `dist/` med enbart HTML, CSS, JavaScript och menydata, publicerar till GitHub Pages och kontrollerar sedan den live-publicerade sidan.
 
-V1 hålls separat och orörd av V2-ändringarna.
+V1 hålls separat från V2-ändringarna och har en egen fungerande uppdaterings- och publiceringspipeline.
