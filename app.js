@@ -56,9 +56,17 @@
 
   function chooseInitialWeek() {
     const current = isoWeek(new Date());
+    const sharedWeek = location.hash.match(/(?:^#|&)week=(\\d{4})-W(\\d{2})/);
+    if (sharedWeek) {
+      const sharedIndex = state.weeks.findIndex((week) =>
+        Number(week.year) === Number(sharedWeek[1]) && Number(week.week) === Number(sharedWeek[2])
+      );
+      if (sharedIndex >= 0) return sharedIndex;
+    }
     const exact = state.weeks.findIndex((week) => Number(week.year) === current.year && Number(week.week) === current.week);
     if (exact >= 0) return exact;
-    const today = new Date().toISOString().slice(0, 10);
+    const now = new Date();
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
     const upcoming = state.weeks.findIndex((week) => (week.days || []).some((day) => day.date >= today));
     return upcoming >= 0 ? upcoming : Math.max(0, state.weeks.length - 1);
   }
@@ -284,6 +292,7 @@
         state.selectedWeek = index;
         renderWeekOptions();
         renderMenu();
+        history.replaceState(null, "", `#week=${weekKey(state.weeks[index])}`);
       }
     });
     $("refresh-weather").addEventListener("click", loadWeather);
