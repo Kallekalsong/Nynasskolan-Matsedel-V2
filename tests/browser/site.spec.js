@@ -53,7 +53,7 @@ test("weather forecast renders current conditions and five days", async ({ page 
 test("calendar navigates and marks the known January study days", async ({ page }) => {
   await page.goto("/");
   await page.locator("#next-month").click();
-  await expect(page.locator("#calendar-month")).toContainText("januari 2027");
+  await expect(page.locator("#calendar-month")).toContainText("Januari 2027");
   await expect(page.locator('[aria-label="7 januari 2027, Studiedag"]')).toBeVisible();
   await expect(page.locator('[aria-label="8 januari 2027, Studiedag"]')).toBeVisible();
 });
