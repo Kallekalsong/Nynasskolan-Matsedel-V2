@@ -207,20 +207,44 @@ button:disabled { opacity: .38; cursor: not-allowed; transform: none !important;
 .weather-attribution a { color: inherit; }
 .weather-error { margin: 20px 0; color: var(--muted); font-size: 12px; }
 .calendar-controls { display: flex; gap: 6px; }
-.calendar-month { margin: 14px 0 10px; color: var(--muted); font-size: 12px; font-weight: 700; text-transform: capitalize; }
+.calendar-month { margin: 14px 0 10px; color: var(--muted); font-size: 13px; font-weight: 800; text-transform: capitalize; }
 .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
 .calendar-weekday { padding: 5px 0; color: var(--muted); font-size: 10px; font-weight: 800; text-align: center; }
-.calendar-empty { min-height: 34px; }
+.calendar-empty { min-height: 40px; }
 .calendar-date {
-  display: grid; place-items: center; position: relative; min-height: 34px; border-radius: 9px;
-  color: var(--ink); background: var(--surface-soft); font-size: 11px;
+  display: grid; place-items: center; position: relative; min-height: 40px; border: 0; border-radius: 11px;
+  color: var(--ink); background: var(--surface-soft); font: inherit; font-size: 12px; cursor: pointer;
+  transition: transform .15s ease, background .15s ease;
 }
+.calendar-date:hover { transform: translateY(-1px); background: var(--green-100); }
+.calendar-date:focus-visible { outline: 2px solid var(--green-700); outline-offset: 2px; }
 .calendar-date.is-weekend { color: var(--muted); background: transparent; }
-.calendar-date.is-today { outline: 2px solid var(--green-700); outline-offset: -2px; font-weight: 800; }
-.calendar-date.has-event { color: var(--green-800); background: var(--green-100); font-weight: 800; }
-.calendar-date.has-event::after { content: ""; position: absolute; bottom: 4px; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
-.calendar-legend { display: flex; align-items: center; gap: 7px; margin-top: 12px; color: var(--muted); font-size: 10px; }
-.legend-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green-700); }
+.calendar-date.is-today { box-shadow: inset 0 0 0 2px var(--green-700); font-weight: 900; }
+.calendar-date.has-event { font-weight: 900; }
+.calendar-date.has-event::after { content: ""; position: absolute; bottom: 5px; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.calendar-date[data-event-type="holiday"] { color: #176b4a; background: #e0f2e9; }
+.calendar-date[data-event-type="study"] { color: #8a5a08; background: #fff0c2; }
+.calendar-date[data-event-type="term"] { color: #3156a3; background: #e5edff; }
+.calendar-date[data-event-type="day-off"] { color: #8050a2; background: #f0e5fa; }
+.calendar-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; color: var(--muted); font-size: 10px; }
+.calendar-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend-dot { width: 8px; height: 8px; display: inline-block; border-radius: 50%; background: #176b4a; }
+.legend-dot.study { background: #d39a22; }
+.legend-dot.term { background: #5279c9; }
+.calendar-selection { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; padding: 11px 12px; border-radius: 12px; background: var(--surface-soft); color: var(--muted); font-size: 11px; }
+.calendar-selection strong { color: var(--ink); text-transform: capitalize; }
+.calendar-event-label { padding: 4px 8px; border-radius: 20px; color: #176b4a; background: #e0f2e9; font-weight: 700; }
+.calendar-event-label.study { color: #8a5a08; background: #fff0c2; }
+.calendar-event-label.term { color: #3156a3; background: #e5edff; }
+.calendar-event-label.day-off { color: #8050a2; background: #f0e5fa; }
+.calendar-upcoming-wrap { margin-top: 18px; }
+.calendar-upcoming-wrap h3 { margin: 0 0 9px; color: var(--ink); font-size: 12px; }
+.calendar-upcoming { display: grid; gap: 7px; }
+.upcoming-event { display: flex; align-items: center; gap: 12px; padding: 9px 10px; border-radius: 10px; background: var(--surface-soft); font-size: 11px; }
+.upcoming-event time { min-width: 82px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.upcoming-event strong { color: var(--ink); }
+.calendar-source { margin: 13px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+.calendar-source a { color: inherit; }
 .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 26px 4px 8px; color: var(--muted); }
 .site-footer div { display: grid; gap: 3px; }
 .site-footer strong { color: var(--ink); font: 700 12px "Manrope", sans-serif; }
