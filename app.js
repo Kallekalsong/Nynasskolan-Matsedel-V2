@@ -12,7 +12,9 @@
   // publiceras inte här eftersom de beslutas av skolans rektor.
   const SCHOOL_EVENTS = [
     { start: "2026-12-23", end: "2027-01-06", title: "Jullov", type: "holiday" },
-    { date: "2027-01-07", title: "Vårterminen börjar", type: "term" },
+    { date: "2027-01-07", title: "Studiedag – Nynässkolan (vårterminen börjar)", type: "study" },
+    { date: "2027-01-08", title: "Studiedag – Nynässkolan", type: "study" },
+    { date: "2027-01-11", title: "Skolstart efter studiedagar", type: "term" },
     { start: "2027-03-01", end: "2027-03-05", title: "Sportlov", type: "holiday" },
     { start: "2027-03-30", end: "2027-04-02", title: "Påsklov", type: "holiday" },
     { date: "2027-05-07", title: "Lovdag – klämdag", type: "day-off" },
@@ -116,10 +118,14 @@
       header.append(dayName, dayDate);
       card.append(header);
 
-      if (day.cancelled) {
+      const nonTeachingEvent = eventsForDate(day.date).find((event) =>
+        ["holiday", "study", "day-off"].includes(event.type));
+      if (day.cancelled || nonTeachingEvent) {
         const note = document.createElement("p");
         note.className = "meal-note cancelled";
-        note.textContent = "Ingen skollunch";
+        note.textContent = nonTeachingEvent
+          ? `${nonTeachingEvent.title} – ingen skollunch`
+          : "Ingen skollunch";
         card.append(note);
       } else if (Array.isArray(day.meals) && day.meals.length) {
         const list = document.createElement("ul");
