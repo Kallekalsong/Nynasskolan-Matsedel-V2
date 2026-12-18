@@ -25,7 +25,10 @@ test("production entry loads menu, styles and script without runtime errors", as
   expect(response.status()).toBe(200);
   await expect(page).toHaveTitle("Nynässkolan – Matsedel");
   await expect(page.locator(".day-card")).toHaveCount(5);
-  await expect(page.locator(".meal-option").first()).toContainText("Chili sin carne");
+  await expect(page.locator(".meal-option").first()).toContainText("Dagens rätt");
+  await expect(page.locator(".meal-option").first()).toContainText("Chili con carne");
+  await expect(page.locator(".meal-option").nth(1)).toContainText("Vegetariskt alternativ");
+  await expect(page.locator(".meal-option").nth(1)).toContainText("Chili sin carne");
   await expect(page.locator("#menu-status")).toContainText("Meny hämtad");
   expect(pageErrors).toEqual([]);
 });
