@@ -289,3 +289,29 @@ test("iPhone install guide supports browsers other than Safari", async ({ page }
   await expect(browser.locator("option")).toHaveCount(5);
   await expect(page.locator("#install-browser-row")).toBeVisible();
 });
+
+test("Android install guide supports multiple browsers", async ({ page }) => {
+  await page.goto("/");
+  await page.locator('[data-device="android"]').click();
+  const browser = page.locator("#install-browser");
+  await expect(browser).toBeVisible();
+  for (const [value, heading] of [
+    ["chrome", "Google Chrome på Android"],
+    ["samsung", "Samsung Internet"],
+    ["firefox", "Firefox på Android"],
+    ["edge", "Microsoft Edge på Android"],
+    ["brave", "Brave på Android"],
+    ["opera", "Opera på Android"],
+    ["vivaldi", "Vivaldi på Android"],
+    ["other", "Annan webbläsare på Android"]
+  ]) {
+    await browser.selectOption(value);
+    await expect(page.locator("#install-guide h3")).toHaveText(heading);
+    await expect(page.locator("#install-guide .install-step-list li")).toHaveCount(4);
+  }
+  await expect(page.locator("#install-browser-row label")).toContainText("Android");
+  await page.locator('[data-device="iphone"]').click();
+  await expect(browser.locator("option")).toHaveCount(7);
+  await page.locator('[data-device="computer"]').click();
+  await expect(browser.locator("option")).toHaveCount(5);
+});
