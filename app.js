@@ -278,7 +278,16 @@
       opera: { title: "Opera på iPhone / iPad", steps: ["Öppna sidan i Opera.", "Tryck på Dela-ikonen eller öppna webbläsarens meny och välj Dela.", "Välj Lägg till på hemskärmen i delningsmenyn.", "Kontrollera namnet och tryck på Lägg till."], note: "Placeringen av Dela kan skilja sig mellan Opera-versioner. Leta efter fyrkanten med pil uppåt." },
       other: { title: "Annan webbläsare på iPhone / iPad", steps: ["Öppna Nynässkolan Matsedel i din webbläsare.", "Tryck på Dela-knappen (fyrkant med pil uppåt). Den kan finnas vid adressfältet eller i menyn.", "Välj Lägg till på hemskärmen i listan.", "Bekräfta genom att trycka på Lägg till."], note: "Om alternativet saknas: tryck på Mer eller Redigera åtgärder i delningsmenyn. Funktionen finns i många iPhone-webbläsare, men menyernas namn och placering kan variera." }
     },
-    android: { chrome: { title: "Chrome på Android", steps: ["Öppna sidan i Chrome.", "Tryck på ⋮ uppe till höger.", "Välj Installera app eller Lägg till på startskärmen.", "Bekräfta genom att trycka på Installera eller Lägg till."], note: "På vissa Android-mobiler visas en installationsbanner längst ned på sidan." } }
+    android: {
+      chrome: { title: "Google Chrome på Android", steps: ["Öppna Nynässkolan Matsedel i Chrome.", "Tryck på ⋮ uppe till höger.", "Välj Installera app. Om det inte visas väljer du Lägg till på startskärmen.", "Följ bekräftelsen på skärmen och tryck på Installera eller Lägg till."], note: "Chrome kan visa en installationsruta direkt på sidan. Menynamn kan variera lite mellan versioner." },
+      samsung: { title: "Samsung Internet", steps: ["Öppna sidan i Samsung Internet.", "Tryck på menyknappen ☰ längst ned.", "Välj Lägg till sida i och sedan Hemskärm (eller Lägg till på startskärmen).", "Bekräfta namn och tryck på Lägg till."], note: "På vissa versioner kan valet ligga under Lägg till sida eller i webbläsarens meny." },
+      firefox: { title: "Firefox på Android", steps: ["Öppna sidan i Firefox.", "Tryck på ⋮-menyn.", "Välj Installera eller Lägg till på startskärmen.", "Bekräfta genom att trycka på Lägg till eller Installera."], note: "Firefox kan visa Installera för webbappar som stöds. Om det saknas fungerar Lägg till på startskärmen som genväg." },
+      edge: { title: "Microsoft Edge på Android", steps: ["Öppna sidan i Edge.", "Tryck på ⋯-menyn längst ned eller uppe i hörnet.", "Välj Lägg till på telefonen eller Lägg till på startskärmen om alternativet visas.", "Följ instruktionen och bekräfta."], note: "Edge-menyn ändras mellan versioner. Leta efter alternativ som Installera, Lägg till på telefonen eller Lägg till på startskärmen." },
+      brave: { title: "Brave på Android", steps: ["Öppna sidan i Brave.", "Tryck på ⋮-menyn uppe till höger.", "Välj Lägg till på startskärmen eller Installera app.", "Bekräfta genom att trycka på Lägg till eller Installera."], note: "Om Brave erbjuder både genväg och installation väljer du Installera app för appkänsla." },
+      opera: { title: "Opera på Android", steps: ["Öppna sidan i Opera.", "Öppna Opera-menyn.", "Leta efter Lägg till på startskärmen eller Installera.", "Bekräfta och följ eventuella instruktioner."], note: "Opera-menyer varierar mellan Opera och Opera Mini. Om installationsval saknas kan du använda webbläsarens genvägsfunktion." },
+      vivaldi: { title: "Vivaldi på Android", steps: ["Öppna sidan i Vivaldi.", "Tryck på Vivaldi-menyn.", "Välj Lägg till på startskärmen eller Installera app om det visas.", "Bekräfta namnet och tryck på Lägg till."], note: "Alternativet kan ligga i menyns sidåtgärder beroende på version." },
+      other: { title: "Annan webbläsare på Android", steps: ["Öppna Nynässkolan Matsedel i din webbläsare.", "Öppna webbläsarens meny eller delningsmeny.", "Välj Installera app, Lägg till på startskärmen eller motsvarande.", "Bekräfta genom att trycka på Installera eller Lägg till."], note: "Alla webbläsare erbjuder inte installation av webbappar. Om alternativet saknas kan du prova webbläsarens Lägg till på startskärmen-funktion." }
+    }
   };
 
   function renderInstallGuide() {
@@ -291,7 +300,10 @@
     const iphoneOptions = [
       ["chrome", "Google Chrome"], ["firefox", "Firefox"], ["edge", "Microsoft Edge"], ["brave", "Brave"], ["opera", "Opera"], ["safari", "Safari"], ["other", "Annan webbläsare"]
     ];
-    const options = device === "iphone" ? iphoneOptions : computerOptions;
+    const androidOptions = [
+      ["chrome", "Google Chrome"], ["samsung", "Samsung Internet"], ["firefox", "Firefox"], ["edge", "Microsoft Edge"], ["brave", "Brave"], ["opera", "Opera"], ["vivaldi", "Vivaldi"], ["other", "Annan webbläsare"]
+    ];
+    const options = device === "iphone" ? iphoneOptions : device === "android" ? androidOptions : computerOptions;
     const previousBrowser = browserSelect.value;
     browserSelect.replaceChildren(...options.map(([value, label]) => {
       const option = document.createElement("option");
@@ -300,9 +312,9 @@
       return option;
     }));
     browserSelect.value = options.some(([value]) => value === previousBrowser) ? previousBrowser : (device === "iphone" ? "chrome" : "chrome");
-    browserRow.hidden = device === "android";
-    browserRow.querySelector("label").textContent = device === "iphone" ? "Vilken webbläsare använder du på iPhone?" : "Din webbläsare";
-    const browser = device === "android" ? "chrome" : browserSelect.value;
+    browserRow.hidden = false;
+    browserRow.querySelector("label").textContent = device === "iphone" ? "Vilken webbläsare använder du på iPhone?" : device === "android" ? "Vilken webbläsare använder du på Android?" : "Din webbläsare";
+    const browser = browserSelect.value;
     const guide = INSTALL_GUIDES[device][browser];
     $("install-guide").replaceChildren();
     const heading = document.createElement("h3");
