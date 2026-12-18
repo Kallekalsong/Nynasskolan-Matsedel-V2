@@ -7,6 +7,11 @@
     ["Måndag", "15:40"], ["Tisdag", "15:40"], ["Onsdag", "15:10"],
     ["Torsdag", "15:20"], ["Fredag", "15:20"]
   ];
+  // Engångsändringar för särskilda dagar. Datumet gör att undantaget aldrig
+  // påverkar kommande fredagar eller den ordinarie veckotabellen.
+  const BUS_OVERRIDES = { "2026-12-18": "11:30" };
+  const dateKey = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+  const busTimeForDate = (date, weekday) => BUS_OVERRIDES[dateKey(date)] || BUS_TIMES[weekday - 1][1];
   // Läsårsdatum för Gävle kommuns grundskolor. Nynässkolan 7–9 följer kommunens datum.
   // Intervallens slutdatum ingår. Lokala studiedagar utöver kommunens gemensamma datum
   // publiceras inte här eftersom de beslutas av skolans rektor.
@@ -208,7 +213,7 @@
       $("bus-alert-text").textContent = "Ingen skolbuss idag – se veckans tider.";
       return;
     }
-    const time = BUS_TIMES[weekday - 1][1];
+    const time = busTimeForDate(now, weekday);
     const parts = time.split(":").map(Number);
     const departure = new Date(now.getFullYear(), now.getMonth(), now.getDate(), parts[0], parts[1]);
     const mins = Math.round((departure - now) / 60000);
@@ -570,7 +575,10 @@
   function renderBusTimes() {
     const container = $("bus-times");
     container.replaceChildren();
-    BUS_TIMES.forEach(([day, time]) => {
+    BUS_TIMES.forEach(([day, regularTime], index) => {
+      const time = busTimeForDate(new Date(2026, 11, 18), 5) && index === 4
+        ? (BUS_OVERRIDES["2026-12-18"] || regularTime)
+        : regularTime;
       const item = document.createElement("div");
       item.className = "bus-time";
       const label = document.createElement("span");
