@@ -765,3 +765,46 @@ body[data-theme="retro"] .day-card{background:linear-gradient(155deg,#fffbed 0%,
   .week-controls { gap: 4px; }
   #week-select { width: 104px; max-width: 104px; }
 }
+
+
+/* Mobile header actions: keep settings and install entry points visible. */
+@media (max-width: 680px) {
+  .site-header { position: relative; top: auto; z-index: 60; overflow: visible; }
+  .header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "brand actions";
+    align-items: center;
+    min-height: 64px;
+    padding: 9px 0;
+    gap: 8px;
+  }
+  .brand { grid-area: brand; }
+  .header-actions { grid-area: actions; display: flex; align-items: center; gap: 6px; }
+  .header-actions .icon-button { display: inline-grid; flex: 0 0 38px; width: 38px; height: 38px; }
+  .install-button { display: inline-flex !important; align-items: center; justify-content: center; min-height: 38px; padding: 8px 10px; font-size: 10px; }
+  .install-button[hidden] { display: none !important; }
+  .main-nav {
+    position: fixed !important;
+    top: auto !important;
+    bottom: calc(10px + env(safe-area-inset-bottom)) !important;
+    left: 12px !important;
+    right: 12px !important;
+    z-index: 100 !important;
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: auto !important;
+    min-height: 62px;
+    margin: 0;
+  }
+}
+@media (max-width: 390px) {
+  .header-inner { width: calc(100% - 20px); }
+  .brand { gap: 8px; }
+  .brand-mark { width: 34px; height: 34px; flex-basis: 34px; }
+  .brand-copy strong { font-size: 12px; }
+  .brand-copy small { font-size: 8px; }
+  .header-actions { gap: 5px; }
+  .header-actions .icon-button { flex-basis: 34px; width: 34px; height: 34px; }
+  .install-button { padding: 7px 8px; font-size: 9px; }
+}
