@@ -120,7 +120,7 @@ class SiteContractTests(unittest.TestCase):
         self.assertEqual(self.index.count('class="theme-choice"'), 13)
 
     def test_service_worker_refreshes_menu_data_before_using_offline_copy(self):
-        self.assertIn('const CACHE = "nynas-v2-shell-v6";', self.sw)
+        self.assertIn('const CACHE = "nynas-v2-shell-v7";', self.sw)
         self.assertIn('url.pathname.endsWith("/data/menu.json")', self.sw)
         self.assertIn('fetch(request, { cache: "no-store" })', self.sw)
         self.assertIn('if (cached) return cached;', self.sw)
