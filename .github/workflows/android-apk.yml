@@ -70,6 +70,14 @@ jobs:
       - name: Initialize Android project
         run: npx tauri android init --ci
 
+      - name: Use direct Gradle distribution host
+        shell: bash
+        run: |
+          WRAPPER="src-tauri/gen/android/gradle/wrapper/gradle-wrapper.properties"
+          test -f "$WRAPPER"
+          sed -i 's#https\\://services.gradle.org/distributions/#https\\://downloads.gradle.org/distributions/#' "$WRAPPER"
+          grep '^distributionUrl=' "$WRAPPER"
+
       - name: Build release APK
         run: npx tauri android build --apk --target aarch64 --ci
 
