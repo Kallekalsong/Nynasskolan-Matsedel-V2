@@ -143,17 +143,32 @@
       } else if (Array.isArray(day.meals) && day.meals.length) {
         const list = document.createElement("ul");
         list.className = "meal-list";
-        // Skolmaten skickar normalt vegetariskt alternativ först och huvudrätten sist.
-        // Visa huvudrätten först så att etiketten alltid hamnar på rätt maträtt.
-        const meals = day.meals.length > 1
-          ? [day.meals[day.meals.length - 1], ...day.meals.slice(0, -1)]
-          : day.meals;
-        meals.forEach((meal, index) => {
+        // Klassificera rätterna efter innehållet, inte RSS/API:ets ordning.
+        // Skolmaten kan ändra ordningen mellan veckor och uppdateringar.
+        const vegetarianHints = [
+          "vegetar", "vegansk", "beanflakes", "quorn", "tofu", "sojafärs",
+          "sojabön", "linser", "lins-", "sin carne", "minestrone", "bönfärs"
+        ];
+        const classifiedMeals = day.meals.map((meal, sourceIndex) => {
+          const normalizedName = String(meal.name || "").toLocaleLowerCase("sv-SE");
+          return {
+            meal,
+            sourceIndex,
+            vegetarian: vegetarianHints.some((hint) => normalizedName.includes(hint))
+          };
+        });
+        const hasVegetarian = classifiedMeals.some((entry) => entry.vegetarian);
+        const meals = classifiedMeals.length > 1 && hasVegetarian
+          ? classifiedMeals.sort((a, b) => Number(a.vegetarian) - Number(b.vegetarian))
+          : classifiedMeals;
+        meals.forEach(({ meal, vegetarian }, index) => {
           const item = document.createElement("li");
           item.className = "meal-option";
           const tag = document.createElement("span");
           tag.className = "meal-tag";
-          tag.textContent = index === 0 ? "Dagens rätt" : "Vegetariskt alternativ";
+          tag.textContent = vegetarian
+            ? "Vegetariskt alternativ"
+            : index === 0 ? "Dagens rätt" : "Alternativ";
           const name = document.createElement("p");
           name.textContent = meal.name || "Meny saknas";
           item.append(tag, name);
