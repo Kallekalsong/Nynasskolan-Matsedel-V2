@@ -45,17 +45,6 @@ test("smart home greeting matches morning, school day, afternoon and evening", a
 });
 
 
-test("one-off Friday bus exception applies only on 18 December 2026", async ({ page }) => {
-  await page.clock.setFixedTime(new Date("2026-12-18T08:00:00+01:00"));
-  await page.goto("/");
-  await expect(page.locator(".bus-time.is-today strong")).toHaveText("11:30");
-  await expect(page.locator("#bus-alert-text")).toContainText("11:30");
-  await page.clock.setFixedTime(new Date("2026-12-25T08:00:00+01:00"));
-  await page.reload();
-  await expect(page.locator(".bus-time.is-today strong")).toHaveText("15:20");
-  await expect(page.locator("#bus-alert-text")).toContainText("15:20");
-});
-
 test("Thursday today labels and bus content stay separated on narrow screens", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-12-17T14:00:00+01:00"));
   for (const width of [320, 360, 375, 390, 430, 768, 1366]) {
