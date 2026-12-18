@@ -574,7 +574,11 @@
   function renderBusTimes() {
     const container = $("bus-times");
     container.replaceChildren();
-    BUS_TIMES.forEach(([day, time]) => {
+    const now = new Date();
+    const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7), 12);
+    BUS_TIMES.forEach(([day, regularTime], index) => {
+      const date = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + index, 12);
+      const time = BUS_OVERRIDES[dateKey(date)] || regularTime;
       const item = document.createElement("div");
       item.className = "bus-time";
       const label = document.createElement("span");
