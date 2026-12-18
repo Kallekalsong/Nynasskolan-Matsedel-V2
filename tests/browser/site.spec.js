@@ -317,3 +317,24 @@ test("Android install guide supports multiple browsers", async ({ page }) => {
   await page.locator('[data-device="computer"]').click();
   await expect(browser.locator("option")).toHaveCount(5);
 });
+
+test("mobile layout has dedicated thumb navigation and compact home cards", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const nav = page.locator(".main-nav");
+  await expect(nav).toBeVisible();
+  const navStyle = await nav.evaluate(el => {
+    const style = getComputedStyle(el);
+    const rect = el.getBoundingClientRect();
+    return { position: style.position, columns: style.gridTemplateColumns.split(" ").length,
+      bottom: rect.bottom, viewport: innerHeight, links: [...el.querySelectorAll("a")].map(a => a.getBoundingClientRect().height) };
+  });
+  expect(navStyle.position).toBe("fixed");
+  expect(navStyle.columns).toBe(4);
+  expect(navStyle.bottom).toBeLessThanOrEqual(navStyle.viewport);
+  expect(navStyle.links.every(height => height >= 44)).toBeTruthy();
+  await expect(page.locator(".smart-card")).toHaveCount(2);
+  await expect(page.locator(".day-card.is-today .today-badge")).toBeVisible();
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(1);
+});
