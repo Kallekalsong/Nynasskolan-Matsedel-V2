@@ -8,9 +8,22 @@ En snabb, responsiv och tillgänglig matsedel för Nynässkolan i Gävle.
 
 Webbplatsen fungerar direkt i webbläsaren – ingen installation behövs.
 
-## Ladda ner appen
+## På skoldator – rekommenderat sätt
 
-- **[Windows – ladda ner installationsfil (.exe)](https://github.com/Kallekalsong/Nynasskolan-Matsedel-V2/releases/download/windows-latest/Nynasskolan-Matsedel-Setup.exe)**
+Använd webbversionen och installera den som en webbapp (PWA). Då behöver du **inte ladda ner eller köra en .exe- eller .msi-fil**, och normalt behövs inga administratörsrättigheter.
+
+1. Öppna [Nynässkolan Matsedel](https://kallekalsong.github.io/Nynasskolan-Matsedel-V2/) i Microsoft Edge eller Google Chrome.
+2. **Edge:** öppna menyn (⋯) och välj **Appar → Installera den här webbplatsen som en app**.  
+   **Chrome:** öppna menyn (⋮) och välj **Casta, spara och dela → Installera sidan som app** (menynamnen kan skilja sig mellan versioner).
+3. Bekräfta installationen. Webbplatsen öppnas sedan i ett eget appfönster och kan finnas i Start-menyn.
+
+Om skolan har låst installation av webbappar kan du fortfarande använda webbplatsen direkt i webbläsaren. Skolans IT-regler avgör vilka installationer som tillåts; ingen metod kan garantera att en skoldator accepterar en app.
+
+## Andra nedladdningar
+
+Windows-installationsfilerna nedan är främst avsedda för privata datorer. De är inte kodsignerade, så Windows kan visa en SmartScreen-varning eller så kan skolans säkerhetspolicy blockera dem. Installera dem inte på en skoldator utan skolans godkännande.
+
+- [Windows – installationsfil (.exe)](https://github.com/Kallekalsong/Nynasskolan-Matsedel-V2/releases/download/windows-latest/Nynasskolan-Matsedel-Setup.exe)
 - [Windows – MSI-installation](https://github.com/Kallekalsong/Nynasskolan-Matsedel-V2/releases/download/windows-latest/Nynasskolan-Matsedel.msi)
 - **[Android – ladda ner APK](https://github.com/Kallekalsong/Nynasskolan-Matsedel-V2/releases/download/android-latest/Nynasskolan-Matsedel-Android.apk)**
 - [Visa alla versioner och releaser](https://github.com/Kallekalsong/Nynasskolan-Matsedel-V2/releases)
