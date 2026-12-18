@@ -269,7 +269,15 @@
       firefox: { title: "Firefox", steps: ["Öppna sidan i Firefox.", "Klicka på menyknappen ☰ uppe till höger.", "Firefox på dator har inte inbyggt stöd för att installera webbplatser som fristående PWA-appar. Välj i stället Skapa genväg om ditt system eller en tilläggsfunktion erbjuder det."], note: "Vill du installera som riktig webbapp på datorn rekommenderar vi Chrome eller Edge." },
       safari: { title: "Safari på Mac", steps: ["Öppna sidan i Safari på macOS Sonoma eller senare.", "Välj Arkiv i menyraden.", "Klicka på Lägg till i Dock… och välj Lägg till."], note: "Funktionen Lägg till i Dock finns i nyare macOS-versioner. På iPhone/iPad använder du i stället Dela → Lägg till på hemskärmen." }
     },
-    iphone: { safari: { title: "Safari på iPhone / iPad", steps: ["Öppna den här sidan i Safari.", "Tryck på Dela-knappen – fyrkanten med pil uppåt.", "Rulla ned och välj Lägg till på hemskärmen.", "Tryck på Lägg till uppe till höger. Klart!"], note: "Om du inte hittar valet: öppna delningsmenyn, rulla längst ned och tryck på Redigera åtgärder." } },
+    iphone: {
+      safari: { title: "Safari på iPhone / iPad", steps: ["Öppna Nynässkolan Matsedel i Safari.", "Tryck på sidmenyn eller Dela-knappen (fyrkant med pil uppåt).", "Välj Lägg till på hemskärmen i listan. Om valet saknas: rulla längst ned och tryck på Redigera åtgärder.", "Låt Öppna som webbapp vara aktiverat om valet visas och tryck på Lägg till."], note: "Ikonen läggs på hemskärmen. Med Öppna som webbapp öppnas sidan i ett eget appfönster." },
+      chrome: { title: "Google Chrome på iPhone / iPad", steps: ["Öppna sidan i Chrome – du behöver inte byta till Safari.", "Tryck på Dela-ikonen till höger om adressfältet.", "Rulla i delningsmenyn och tryck på Lägg till på hemskärmen.", "Kontrollera namnet Nynässkolan Matsedel och tryck på Lägg till."], note: "Om alternativet inte syns: välj Mer i delningsmenyn och leta efter Lägg till på hemskärmen. Om sidan inte erbjuds som webbapp blir ikonen en genväg som öppnas i din standardwebbläsare." },
+      firefox: { title: "Firefox på iPhone / iPad", steps: ["Öppna sidan i Firefox.", "Tryck på Dela-ikonen i adressfältet eller verktygsfältet.", "Välj Lägg till på hemskärmen i iPhones delningsmeny.", "Ändra namnet om du vill och tryck på Lägg till uppe till höger."], note: "Du kan göra detta direkt i Firefox – Safari behövs inte. Om valet saknas, öppna Mer eller Redigera åtgärder i delningsmenyn." },
+      edge: { title: "Microsoft Edge på iPhone / iPad", steps: ["Öppna sidan i Edge.", "Tryck på menyknappen … i verktygsfältet.", "Välj Dela och sedan Lägg till på hemskärmen i delningsmenyn.", "Bekräfta namnet och tryck på Lägg till."], note: "Menyn kan se lite olika ut mellan Edge-versioner. Leta efter Dela först och därefter Lägg till på hemskärmen." },
+      brave: { title: "Brave på iPhone / iPad", steps: ["Öppna sidan i Brave.", "Öppna Brave-menyn och välj Dela (eller tryck på delningsikonen om den visas).", "Välj Lägg till på hemskärmen i iPhones delningsmeny.", "Kontrollera namnet och tryck på Lägg till."], note: "Om valet inte syns direkt: öppna Mer i delningsmenyn. Du behöver inte öppna sidan i Safari." },
+      opera: { title: "Opera på iPhone / iPad", steps: ["Öppna sidan i Opera.", "Tryck på Dela-ikonen eller öppna webbläsarens meny och välj Dela.", "Välj Lägg till på hemskärmen i delningsmenyn.", "Kontrollera namnet och tryck på Lägg till."], note: "Placeringen av Dela kan skilja sig mellan Opera-versioner. Leta efter fyrkanten med pil uppåt." },
+      other: { title: "Annan webbläsare på iPhone / iPad", steps: ["Öppna Nynässkolan Matsedel i din webbläsare.", "Tryck på Dela-knappen (fyrkant med pil uppåt). Den kan finnas vid adressfältet eller i menyn.", "Välj Lägg till på hemskärmen i listan.", "Bekräfta genom att trycka på Lägg till."], note: "Om alternativet saknas: tryck på Mer eller Redigera åtgärder i delningsmenyn. Funktionen finns i många iPhone-webbläsare, men menyernas namn och placering kan variera." }
+    },
     android: { chrome: { title: "Chrome på Android", steps: ["Öppna sidan i Chrome.", "Tryck på ⋮ uppe till höger.", "Välj Installera app eller Lägg till på startskärmen.", "Bekräfta genom att trycka på Installera eller Lägg till."], note: "På vissa Android-mobiler visas en installationsbanner längst ned på sidan." } }
   };
 
@@ -277,8 +285,24 @@
     const device = document.querySelector("[data-device].active")?.dataset.device || "computer";
     const browserSelect = $("install-browser");
     const browserRow = $("install-browser-row");
-    const browser = device === "iphone" ? "safari" : device === "android" ? "chrome" : browserSelect.value;
-    browserRow.hidden = device !== "computer";
+    const computerOptions = [
+      ["chrome", "Google Chrome"], ["edge", "Microsoft Edge"], ["opera", "Opera"], ["firefox", "Firefox"], ["safari", "Safari (Mac)"]
+    ];
+    const iphoneOptions = [
+      ["chrome", "Google Chrome"], ["firefox", "Firefox"], ["edge", "Microsoft Edge"], ["brave", "Brave"], ["opera", "Opera"], ["safari", "Safari"], ["other", "Annan webbläsare"]
+    ];
+    const options = device === "iphone" ? iphoneOptions : computerOptions;
+    const previousBrowser = browserSelect.value;
+    browserSelect.replaceChildren(...options.map(([value, label]) => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = label;
+      return option;
+    }));
+    browserSelect.value = options.some(([value]) => value === previousBrowser) ? previousBrowser : (device === "iphone" ? "chrome" : "chrome");
+    browserRow.hidden = device === "android";
+    browserRow.querySelector("label").textContent = device === "iphone" ? "Vilken webbläsare använder du på iPhone?" : "Din webbläsare";
+    const browser = device === "android" ? "chrome" : browserSelect.value;
     const guide = INSTALL_GUIDES[device][browser];
     $("install-guide").replaceChildren();
     const heading = document.createElement("h3");
