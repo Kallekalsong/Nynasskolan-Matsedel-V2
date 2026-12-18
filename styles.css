@@ -866,3 +866,50 @@ body[data-theme="retro"] .day-card{background:linear-gradient(155deg,#fffbed 0%,
   .hero h1 { font-size: clamp(28px, 5vw, 38px); }
   .week-controls { flex-wrap: wrap; }
 }
+
+
+/* Teams and other embedded desktop panels: respond to the actual content
+   container width, which can be much narrower than the browser viewport. */
+.site-header { container-type: inline-size; container-name: site-header; }
+.page-shell { container-type: inline-size; container-name: page-content; }
+
+@container site-header (max-width: 900px) {
+  .header-inner {
+    width: calc(100% - 28px);
+    min-height: 0;
+    padding: 10px 0;
+    flex-wrap: wrap;
+    row-gap: 9px;
+  }
+  .main-nav {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .main-nav a { padding: 8px 10px; font-size: 12px; }
+  .header-actions { margin-left: auto; }
+}
+@container page-content (max-width: 900px) {
+  .page-shell { padding-top: 20px; }
+  .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .info-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .smart-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .menu-panel, .bus-panel, .weather-panel, .calendar-panel { padding: 19px; }
+}
+@container page-content (max-width: 620px) {
+  .page-shell { width: calc(100% - 20px); padding-top: 14px; }
+  .hero { min-height: 0; padding: 22px 18px; }
+  .hero h1 { font-size: clamp(27px, 7cqw, 36px); }
+  .smart-strip { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  .smart-card { min-width: 0; min-height: 0; padding: 13px; }
+  .menu-panel, .bus-panel, .weather-panel, .calendar-panel { padding: 14px; }
+  .section-heading { align-items: flex-start; flex-wrap: wrap; gap: 10px; }
+  .week-controls { flex-wrap: wrap; }
+  .menu-grid, .bus-grid, .info-grid { grid-template-columns: minmax(0, 1fr); }
+  .day-card { min-width: 0; padding: 15px; }
+  .meal-list { grid-template-columns: minmax(0, 1fr); }
+  .calendar-controls { margin-left: auto; }
+}
