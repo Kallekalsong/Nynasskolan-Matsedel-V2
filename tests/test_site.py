@@ -73,8 +73,11 @@ class SiteContractTests(unittest.TestCase):
         self.assertTrue(selectors)
         self.assertEqual(selectors - set(self.parser.ids), set())
 
-    def test_javascript_uses_relative_menu_path_and_no_dev_server(self):
-        self.assertIn('"./data/menu.json"', self.js)
+    def test_desktop_menu_refreshes_from_live_site_with_bundled_fallback(self):
+        self.assertIn('window.location.hostname === "tauri.localhost"', self.js)
+        self.assertIn('https://kallekalsong.github.io/Nynasskolan-Matsedel-V2/data/menu.json', self.js)
+        self.assertIn('const MENU_FALLBACK_URL = "./data/menu.json";', self.js)
+        self.assertIn('const menuSources = IS_TAURI ? [MENU_URL, MENU_FALLBACK_URL] : [MENU_URL];', self.js)
         self.assertNotIn("localhost:3001", self.js)
         self.assertNotIn("/data/data.json", self.js)
 
