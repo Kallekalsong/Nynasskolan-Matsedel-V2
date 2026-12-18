@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: windows-app-${{ github.ref }}
@@ -56,3 +56,27 @@ jobs:
             src-tauri/target/release/bundle/msi/*.msi
           if-no-files-found: error
           retention-days: 30
+
+      - name: Prepare stable Windows release files
+        shell: pwsh
+        run: |
+          $bundle = 'src-tauri/target/release/bundle'
+          $exe = Get-ChildItem "$bundle/nsis" -Filter '*.exe' -File | Select-Object -First 1
+          $msi = Get-ChildItem "$bundle/msi" -Filter '*.msi' -File | Select-Object -First 1
+          if (-not $exe) { throw 'Windows EXE installer was not produced.' }
+          New-Item -ItemType Directory -Force -Path release-assets | Out-Null
+          Copy-Item $exe.FullName 'release-assets/Nynasskolan-Matsedel-Setup.exe'
+          if ($msi) { Copy-Item $msi.FullName 'release-assets/Nynasskolan-Matsedel.msi' }
+
+      - name: Publish Windows installer release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: windows-latest
+          name: Nynässkolan Matsedel – Windows (senaste)
+          prerelease: true
+          make_latest: false
+          overwrite_files: true
+          fail_on_unmatched_files: true
+          files: |
+            release-assets/Nynasskolan-Matsedel-Setup.exe
+            release-assets/Nynasskolan-Matsedel.msi
