@@ -15,6 +15,7 @@
   // Intervallens slutdatum ingår. Lokala studiedagar utöver kommunens gemensamma datum
   // publiceras inte här eftersom de beslutas av skolans rektor.
   const SCHOOL_EVENTS = [
+    { date: "2026-12-22", title: "Skoldagen slutar 11:20", type: "early-dismissal" },
     { start: "2026-12-23", end: "2027-01-06", title: "Jullov", type: "holiday" },
     { date: "2027-01-07", title: "Studiedag – Nynässkolan (vårterminen börjar)", type: "study" },
     { date: "2027-01-08", title: "Studiedag – Nynässkolan", type: "study" },
