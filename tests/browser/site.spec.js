@@ -267,6 +267,7 @@ test("theme gallery shows thirteen previews and selection is saved", async ({ pa
 
 test("iPhone install guide supports browsers other than Safari", async ({ page }) => {
   await page.goto("/");
+  await page.locator("#install-help").evaluate((dialog) => dialog.showModal());
   await page.locator('[data-device="iphone"]').click();
   const browser = page.locator("#install-browser");
   await expect(browser).toBeVisible();
@@ -292,6 +293,7 @@ test("iPhone install guide supports browsers other than Safari", async ({ page }
 
 test("Android install guide supports multiple browsers", async ({ page }) => {
   await page.goto("/");
+  await page.locator("#install-help").evaluate((dialog) => dialog.showModal());
   await page.locator('[data-device="android"]').click();
   const browser = page.locator("#install-browser");
   await expect(browser).toBeVisible();
