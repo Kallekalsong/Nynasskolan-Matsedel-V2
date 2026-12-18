@@ -2,6 +2,21 @@
 
 En snabb, responsiv och tillgänglig matsedel för Nynässkolan i Gävle.
 
+## Öppna webbplatsen
+
+**[Öppna Nynässkolan Matsedel](https://kallekalsong.github.io/Nynasskolan-Matsedel-V2/)**
+
+Webbplatsen fungerar direkt i webbläsaren – ingen installation behövs.
+
+## Ladda ner appen
+
+- **[Windows – ladda ner installationsfil (.exe)](https://github.com/Kallekalsong/Nynasskolan-Matsedel-V2/releases/download/windows-latest/Nynasskolan-Matsedel-Setup.exe)**
+- [Windows – MSI-installation](https://github.com/Kallekalsong/Nynasskolan-Matsedel-V2/releases/download/windows-latest/Nynasskolan-Matsedel.msi)
+- **[Android – ladda ner APK](https://github.com/Kallekalsong/Nynasskolan-Matsedel-V2/releases/download/android-latest/Nynasskolan-Matsedel-Android.apk)**
+- [Visa alla versioner och releaser](https://github.com/Kallekalsong/Nynasskolan-Matsedel-V2/releases)
+
+Nedladdningslänkarna pekar alltid på den senaste lyckade byggda versionen för respektive plattform. Android-installation från APK kan kräva att du tillåter installation från den webbläsare eller filhanterare du använder.
+
 ## Funktioner
 
 - Aktuell veckomeny och publicerade kommande veckor från Skolmaten.
