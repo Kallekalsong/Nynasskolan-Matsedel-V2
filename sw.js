@@ -1,4 +1,4 @@
-const CACHE = "nynas-v2-shell-v6";
+const CACHE = "nynas-v2-shell-v7";
 const CORE = [
   "./", "./index.html", "./styles.css", "./app.js",
   "./manifest.webmanifest", "./app-icon.svg", "./favicon.svg",
