@@ -575,10 +575,10 @@
   function renderBusTimes() {
     const container = $("bus-times");
     container.replaceChildren();
+    const now = new Date();
     BUS_TIMES.forEach(([day, regularTime], index) => {
-      const time = busTimeForDate(new Date(2026, 11, 18), 5) && index === 4
-        ? (BUS_OVERRIDES["2026-12-18"] || regularTime)
-        : regularTime;
+      const weekday = index + 1;
+      const time = now.getDay() === weekday ? busTimeForDate(now, weekday) : regularTime;
       const item = document.createElement("div");
       item.className = "bus-time";
       const label = document.createElement("span");
