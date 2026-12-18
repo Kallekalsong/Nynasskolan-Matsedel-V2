@@ -265,6 +265,7 @@ button:disabled { opacity: .38; cursor: not-allowed; transform: none !important;
 .calendar-event-label { padding: 4px 8px; border-radius: 20px; color: #176b4a; background: #e0f2e9; font-weight: 700; }
 .calendar-event-label.study { color: #8a5a08; background: #fff0c2; }
 .calendar-event-label.term { color: #3156a3; background: #e5edff; }
+.calendar-event-label.early-dismissal { color: #9a4b13; background: #ffead8; }
 .calendar-event-label.day-off { color: #8050a2; background: #f0e5fa; }
 .calendar-upcoming-wrap { margin-top: 18px; }
 .calendar-upcoming-wrap h3 { margin: 0 0 9px; color: var(--ink); font-size: 12px; }
