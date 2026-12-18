@@ -7,6 +7,10 @@
     ["Måndag", "15:40"], ["Tisdag", "15:40"], ["Onsdag", "15:10"],
     ["Torsdag", "15:20"], ["Fredag", "15:20"]
   ];
+  // Tillfällig avvikelse för tisdagen 22 december 2026.
+  const BUS_OVERRIDES = { "2026-12-22": "11:30" };
+  const dateKey = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+  const busTimeForDate = (date, weekday) => BUS_OVERRIDES[dateKey(date)] || BUS_TIMES[weekday - 1][1];
   // Läsårsdatum för Gävle kommuns grundskolor. Nynässkolan 7–9 följer kommunens datum.
   // Intervallens slutdatum ingår. Lokala studiedagar utöver kommunens gemensamma datum
   // publiceras inte här eftersom de beslutas av skolans rektor.
@@ -208,7 +212,7 @@
       $("bus-alert-text").textContent = "Ingen skolbuss idag – se veckans tider.";
       return;
     }
-    const time = BUS_TIMES[weekday - 1][1];
+    const time = busTimeForDate(now, weekday);
     const parts = time.split(":").map(Number);
     const departure = new Date(now.getFullYear(), now.getMonth(), now.getDate(), parts[0], parts[1]);
     const mins = Math.round((departure - now) / 60000);
