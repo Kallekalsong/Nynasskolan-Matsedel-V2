@@ -264,3 +264,28 @@ test("theme gallery shows thirteen previews and selection is saved", async ({ pa
   await page.locator("#settings-open").click();
   await expect(page.locator('[data-theme-choice="aurora"]')).toHaveAttribute("aria-pressed", "true");
 });
+
+test("iPhone install guide supports browsers other than Safari", async ({ page }) => {
+  await page.goto("/");
+  await page.locator('[data-device="iphone"]').click();
+  const browser = page.locator("#install-browser");
+  await expect(browser).toBeVisible();
+  for (const [value, heading] of [
+    ["chrome", "Google Chrome på iPhone / iPad"],
+    ["firefox", "Firefox på iPhone / iPad"],
+    ["edge", "Microsoft Edge på iPhone / iPad"],
+    ["brave", "Brave på iPhone / iPad"],
+    ["opera", "Opera på iPhone / iPad"],
+    ["safari", "Safari på iPhone / iPad"],
+    ["other", "Annan webbläsare på iPhone / iPad"]
+  ]) {
+    await browser.selectOption(value);
+    await expect(page.locator("#install-guide h3")).toHaveText(heading);
+    await expect(page.locator("#install-guide .install-step-list li")).toHaveCount(4);
+    await expect(page.locator("#install-guide")).toContainText("Lägg till på hemskärmen");
+  }
+  await expect(page.locator("#install-browser-row label")).toContainText("iPhone");
+  await page.locator('[data-device="computer"]').click();
+  await expect(browser.locator("option")).toHaveCount(5);
+  await expect(page.locator("#install-browser-row")).toBeVisible();
+});
