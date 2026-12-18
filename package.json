@@ -7,6 +7,7 @@
     "start": "python -m http.server 3001",
     "test": "node --check app.js && python -m unittest discover -s tests -v",
     "test:browser": "playwright test",
+    "tauri": "tauri",
     "desktop:prepare": "node scripts/prepare_desktop.mjs",
     "desktop:build": "tauri build"
   },
