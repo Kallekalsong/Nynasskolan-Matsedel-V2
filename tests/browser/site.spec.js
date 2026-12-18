@@ -102,6 +102,15 @@ test("weather forecast renders current conditions and five days", async ({ page 
   await expect(page.locator(".weather-now")).toBeVisible();
 });
 
+test("calendar shows early dismissal at 11:20 on December 22 only", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-18T09:00:00+01:00"));
+  await page.goto("/");
+  const date = page.getByRole("button", { name: "22 december 2026, Skoldagen slutar 11:20" });
+  await expect(date).toBeVisible();
+  await date.click();
+  await expect(page.locator("#calendar-selection")).toContainText("Skoldagen slutar 11:20");
+});
+
 test("calendar marks local study days and hides lunch on school holidays", async ({ page }) => {
   await page.goto("/");
   await page.locator("#next-month").click();
