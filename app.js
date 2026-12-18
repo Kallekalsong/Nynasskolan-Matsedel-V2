@@ -1,7 +1,11 @@
 (() => {
   "use strict";
 
-  const MENU_URL = "./data/menu.json";
+  const IS_TAURI = window.location.protocol === "tauri:" || window.location.hostname === "tauri.localhost";
+  const MENU_URL = IS_TAURI
+    ? "https://kallekalsong.github.io/Nynasskolan-Matsedel-V2/data/menu.json"
+    : "./data/menu.json";
+  const MENU_FALLBACK_URL = "./data/menu.json";
   const WEATHER_URL = "https://api.open-meteo.com/v1/forecast?latitude=60.6745&longitude=17.1417&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Europe%2FStockholm&forecast_days=5";
   const BUS_TIMES = [
     ["Måndag", "15:40"], ["Tisdag", "15:40"], ["Onsdag", "15:10"],
@@ -366,8 +370,20 @@
 
   async function loadMenu() {
     try {
-      const response = await fetch(MENU_URL, { cache: "no-store", headers: { Accept: "application/json" } });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      let response = null;
+      let lastError = null;
+      const menuSources = IS_TAURI ? [MENU_URL, MENU_FALLBACK_URL] : [MENU_URL];
+      for (const source of menuSources) {
+        try {
+          const candidate = await fetch(source, { cache: "no-store", headers: { Accept: "application/json" } });
+          if (!candidate.ok) throw new Error(`HTTP ${candidate.status} from ${source}`);
+          response = candidate;
+          break;
+        } catch (error) {
+          lastError = error;
+        }
+      }
+      if (!response) throw lastError || new Error("Ingen menydata kunde hämtas.");
       const data = await response.json();
       if (data.status !== "ok" || data.school !== "Nynässkolan" || !Array.isArray(data.weeks)) {
         throw new Error("Menyfilen innehåller inte giltig menydata för Nynässkolan.");
