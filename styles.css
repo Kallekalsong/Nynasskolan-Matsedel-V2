@@ -590,3 +590,52 @@ body[data-theme="retro"] .day-card{background:linear-gradient(155deg,#fffbed 0%,
 
 /* Accessible install action across every color theme. */
 .install-button{background:#174b38;color:#fff}
+
+
+/* Make today's lunch unmistakable in every colour theme. */
+.day-card.is-today {
+  position: relative;
+  border: 2px solid var(--green-800);
+  background: linear-gradient(145deg,
+    color-mix(in srgb, var(--green-100) 88%, var(--surface)),
+    var(--surface) 78%);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--green-800) 24%, transparent),
+    0 14px 30px color-mix(in srgb, var(--green-900) 18%, transparent);
+}
+.day-card.is-today::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  background: linear-gradient(90deg, var(--green-900), var(--green-700));
+}
+.day-card.is-today .day-card-header {
+  padding-top: 5px;
+  border-bottom-color: color-mix(in srgb, var(--green-800) 38%, var(--line));
+}
+.day-card.is-today .day-card-header h3 {
+  color: var(--green-950);
+  font-size: 16px;
+}
+.day-card.is-today .today-badge {
+  padding: 5px 11px;
+  background: var(--green-800);
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: .12em;
+  box-shadow: 0 3px 9px color-mix(in srgb, var(--green-900) 24%, transparent);
+}
+.day-card.is-today .meal-tag {
+  background: var(--green-800);
+  color: #fff;
+}
+@media (max-width: 700px) {
+  .day-card.is-today {
+    border-width: 2px;
+    box-shadow:
+      0 0 0 3px color-mix(in srgb, var(--green-800) 26%, transparent),
+      0 10px 24px color-mix(in srgb, var(--green-900) 18%, transparent);
+  }
+}
