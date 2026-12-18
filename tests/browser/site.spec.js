@@ -43,8 +43,8 @@ test("Friday main and vegetarian meals are displayed in the correct order", asyn
 });
 
 test("mobile navigation is a floating bottom bar, not a header overlay", async ({ page }) => {
-  await page.goto("/");
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
   const nav = page.locator(".main-nav");
   await expect(nav).toBeVisible();
   const box = await nav.boundingBox();
