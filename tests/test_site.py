@@ -62,7 +62,8 @@ class SiteContractTests(unittest.TestCase):
     def test_all_local_html_assets_exist(self):
         self.assertEqual([asset.split("?", 1)[0] for asset in self.parser.assets], ["styles.css", "app.js"])
         for asset in self.parser.assets:
-            self.assertTrue((ROOT / asset).is_file(), f"Missing local asset: {asset}")
+            local_path = asset.split("?", 1)[0]
+            self.assertTrue((ROOT / local_path).is_file(), f"Missing local asset: {local_path}")
 
     def test_no_inline_handlers_or_inline_styles(self):
         self.assertEqual(self.parser.inline_handlers, [])
