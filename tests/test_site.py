@@ -60,7 +60,7 @@ class SiteContractTests(unittest.TestCase):
         )
 
     def test_all_local_html_assets_exist(self):
-        self.assertEqual(self.parser.assets, ["styles.css", "app.js"])
+        self.assertEqual([asset.split("?", 1)[0] for asset in self.parser.assets], ["styles.css", "app.js"])
         for asset in self.parser.assets:
             self.assertTrue((ROOT / asset).is_file(), f"Missing local asset: {asset}")
 
