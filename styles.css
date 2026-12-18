@@ -639,3 +639,129 @@ body[data-theme="retro"] .day-card{background:linear-gradient(155deg,#fffbed 0%,
       0 10px 24px color-mix(in srgb, var(--green-900) 18%, transparent);
   }
 }
+
+
+/* Dedicated mobile experience: thumb-friendly floating navigation and compact cards. */
+@media (max-width: 680px) {
+  .site-header { position: sticky; top: 0; z-index: 30; }
+  .header-inner {
+    width: calc(100% - 28px);
+    min-height: 60px;
+    padding: 8px 0;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .brand { min-width: 0; }
+  .brand-mark { flex: 0 0 38px; }
+  .brand-copy strong { font-size: 13px; }
+  .brand-copy small { font-size: 9px; }
+  .header-actions { flex: 0 0 auto; }
+  .main-nav {
+    position: fixed;
+    z-index: 50;
+    left: 12px;
+    right: 12px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    order: initial;
+    width: auto;
+    min-height: 62px;
+    padding: 6px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 4px;
+    overflow: visible;
+    border: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+    border-radius: 19px;
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    box-shadow: 0 10px 34px rgba(13, 35, 23, .2);
+    backdrop-filter: blur(18px);
+  }
+  .main-nav a {
+    min-width: 0;
+    min-height: 48px;
+    padding: 7px 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .main-nav a:active, .main-nav a:focus-visible {
+    color: var(--green-900);
+    background: var(--green-100);
+  }
+  .page-shell {
+    width: calc(100% - 24px);
+    padding-top: 14px;
+    padding-bottom: calc(108px + env(safe-area-inset-bottom));
+  }
+  .hero {
+    min-height: 0;
+    margin-bottom: 14px;
+    padding: 23px 20px;
+    border-radius: 21px;
+  }
+  .hero h1 { font-size: clamp(29px, 9vw, 37px); }
+  .hero-subtitle { max-width: 29ch; font-size: 12px; line-height: 1.5; }
+  .smart-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin: 0 0 15px;
+  }
+  .smart-card {
+    min-width: 0;
+    min-height: 112px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 17px;
+  }
+  .smart-card > span { flex-basis: 34px; width: 34px; height: 34px; border-radius: 11px; font-size: 18px; }
+  .smart-card div { min-width: 0; }
+  .smart-card strong { font-size: 13px; line-height: 1.3; overflow-wrap: anywhere; }
+  .smart-card p { font-size: 10px; line-height: 1.35; }
+  .menu-panel, .bus-panel, .weather-panel, .calendar-panel { padding: 15px; border-radius: 20px; }
+  .section-heading { align-items: flex-start; gap: 8px; }
+  .section-heading h2 { font-size: 21px; }
+  .week-controls { flex: 0 0 auto; }
+  #week-select { min-width: 0; width: 116px; max-width: 116px; }
+  .menu-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .day-card {
+    padding: 16px;
+    border-radius: 17px;
+    box-shadow: 0 5px 16px rgba(20, 45, 30, .045);
+  }
+  .day-card-header { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; }
+  .day-card-header h3 { font-size: 16px; }
+  .today-badge { margin: 0; flex: 0 0 auto; }
+  .meal-list { grid-template-columns: minmax(0, 1fr); gap: 11px; }
+  .meal-option p { font-size: 13px; line-height: 1.5; }
+  .meal-tag { font-size: 10px; }
+  .day-card.is-today {
+    border: 2px solid var(--green-800);
+    background: linear-gradient(145deg, var(--green-100), var(--surface) 82%);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--green-800) 28%, transparent), 0 12px 26px color-mix(in srgb, var(--green-900) 16%, transparent);
+  }
+  .day-card.is-today::before { height: 7px; }
+  .day-card.is-today .day-card-header h3 { font-size: 18px; }
+  .bus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bus-time { min-height: 62px; padding: 12px; }
+  .bus-time span { font-size: 12px; }
+  .bus-time strong { font-size: 16px; }
+  .info-grid { gap: 12px; margin-top: 14px; }
+  .calendar-date, .control-button, .icon-button { min-width: 42px; min-height: 42px; }
+  .site-footer { padding-bottom: 10px; }
+}
+@media (max-width: 380px) {
+  .main-nav { left: 8px; right: 8px; bottom: calc(7px + env(safe-area-inset-bottom)); }
+  .main-nav a { font-size: 10px; }
+  .smart-card { padding: 10px; }
+  .smart-card strong { font-size: 12px; }
+  .week-controls { gap: 4px; }
+  #week-select { width: 104px; max-width: 104px; }
+}
