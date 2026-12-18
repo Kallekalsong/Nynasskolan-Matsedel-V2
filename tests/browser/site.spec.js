@@ -341,3 +341,14 @@ test("mobile layout has dedicated thumb navigation and compact home cards", asyn
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(1);
 });
+
+test("Friday main dish is not confused with the beanflakes vegetarian option", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-18T07:00:00+01:00"));
+  await page.goto("/");
+  const friday = page.locator('.day-card:has(time[datetime="2026-12-18"])');
+  await expect(friday.locator(".meal-option").first()).toContainText("Dagens rätt");
+  await expect(friday.locator(".meal-option").first()).toContainText("Kebabgryta med bulgur");
+  await expect(friday.locator(".meal-option").first()).not.toContainText("beanflakes");
+  await expect(friday.locator(".meal-option").nth(1)).toContainText("Vegetariskt alternativ");
+  await expect(friday.locator(".meal-option").nth(1)).toContainText("beanflakes");
+});
