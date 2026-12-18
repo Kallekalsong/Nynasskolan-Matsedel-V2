@@ -33,6 +33,23 @@ test("production entry loads menu, styles and script without runtime errors", as
   expect(pageErrors).toEqual([]);
 });
 
+test("Friday main and vegetarian meals are displayed in the correct order", async ({ page }) => {
+  const friday = page.locator(".day-card").filter({ hasText: "Fredag" });
+  await expect(friday.locator(".meal-option").nth(0)).toContainText("Dagens rätt");
+  await expect(friday.locator(".meal-option").nth(0)).toContainText("Kebabgryta med bulgur");
+  await expect(friday.locator(".meal-option").nth(1)).toContainText("Vegetariskt alternativ");
+  await expect(friday.locator(".meal-option").nth(1)).toContainText("beanflakes");
+});
+
+test("mobile navigation is a floating bottom bar, not a header overlay", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const nav = page.locator(".main-nav");
+  await expect(nav).toBeVisible();
+  const box = await nav.boundingBox();
+  expect(box.y).toBeGreaterThan(600);
+  expect(box.y + box.height).toBeLessThanOrEqual(844);
+});
+
 test("smart home greeting matches morning, school day, afternoon and evening", async ({ page }) => {
   for (const [timestamp, greeting] of [
     ["2026-12-17T07:30:00+01:00", "God morgon!"],
