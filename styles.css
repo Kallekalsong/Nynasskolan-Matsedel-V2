@@ -826,3 +826,43 @@ body[data-theme="retro"] .day-card{background:linear-gradient(155deg,#fffbed 0%,
     z-index: 1 !important;
   }
 }
+
+
+/* Embedded desktop webviews (for example Microsoft Teams):
+   adapt the layout to the panel width, not the physical screen width. */
+@media (min-width: 681px) {
+  .header-inner, .page-shell {
+    width: min(1120px, calc(100% - 32px));
+  }
+}
+@media (min-width: 681px) and (max-width: 1100px) {
+  .header-inner {
+    min-height: 66px;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 9px 0;
+  }
+  .main-nav {
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .main-nav a {
+    padding: 8px 9px;
+    font-size: 11px;
+  }
+  .page-shell { padding-top: 22px; }
+  .hero { padding: 28px; }
+  .menu-panel, .bus-panel, .weather-panel, .calendar-panel { padding: 20px; }
+  .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .info-grid { grid-template-columns: 1fr; gap: 14px; }
+  .smart-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 681px) and (max-width: 820px) {
+  .header-inner { align-items: flex-start; }
+  .header-actions { margin-left: auto; }
+  .menu-grid { grid-template-columns: minmax(0, 1fr); }
+  .smart-strip { grid-template-columns: minmax(0, 1fr); }
+  .hero h1 { font-size: clamp(28px, 5vw, 38px); }
+  .week-controls { flex-wrap: wrap; }
+}
