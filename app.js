@@ -14,7 +14,6 @@
   // Tillfällig avvikelse för tisdagen 22 december 2026.
   const BUS_OVERRIDES = { "2026-12-22": "11:30" };
   const dateKey = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
-  const busTimeForDate = (date, weekday) => BUS_OVERRIDES[dateKey(date)] || BUS_TIMES[weekday - 1][1];
   // Läsårsdatum för Gävle kommuns grundskolor. Nynässkolan 7–9 följer kommunens datum.
   // Intervallens slutdatum ingår. Lokala studiedagar utöver kommunens gemensamma datum
   // publiceras inte här eftersom de beslutas av skolans rektor.
@@ -217,37 +216,6 @@
       $("countdown-title").textContent = next.title;
       $("countdown-value").textContent = days === 0 ? "Börjar idag!" : days === 1 ? "Imorgon" : days + " dagar kvar";
     }
-  }
-  function updateBusAlert() {
-    const now = new Date();
-    const weekday = now.getDay();
-    const box = $("bus-alert");
-    const grid = $("bus-times");
-
-    // Mark the weekday's departure card, matching the menu's IDAG highlight.
-    [...grid.children].forEach((item, index) => {
-      const isToday = weekday >= 1 && weekday <= 5 && index === weekday - 1;
-      item.classList.toggle("is-today", isToday);
-      if (isToday) item.setAttribute("aria-current", "date");
-      else item.removeAttribute("aria-current");
-    });
-
-    if (weekday === 0 || weekday === 6) {
-      box.className = "bus-alert is-quiet";
-      $("bus-alert-text").textContent = "Ingen skolbuss idag – se veckans tider.";
-      return;
-    }
-    const time = busTimeForDate(now, weekday);
-    const parts = time.split(":").map(Number);
-    const departure = new Date(now.getFullYear(), now.getMonth(), now.getDate(), parts[0], parts[1]);
-    const mins = Math.round((departure - now) / 60000);
-    box.className = "bus-alert";
-    $("bus-alert-text").textContent = mins > 30
-      ? "Nästa buss " + time + " · " + Math.floor(mins / 60) + " h " + mins % 60 + " min kvar."
-      : mins > 15 ? "Bussen går snart – " + time + ", om " + mins + " minuter."
-      : mins >= 0 ? "Dags att göra sig redo! Bussen går " + time + "."
-      : "Dagens buss (" + time + ") har gått.";
-    if (mins <= 30 && mins >= 0) box.classList.add(mins <= 15 ? "is-now" : "is-soon");
   }
   function setupPWA() {
     const button = $("install-app");
@@ -671,7 +639,7 @@
     applySettings();
     renderCalendar();
     renderBusTimes();
-    updateSmartHome(); updateBusAlert(); window.setInterval(updateBusAlert, 30000); window.setInterval(updateSmartHome, 60000); setupPWA();
+    updateSmartHome(); window.setInterval(updateSmartHome, 60000); setupPWA();
     loadMenu();
     loadWeather();
   }
@@ -686,6 +654,10 @@
       const time = BUS_OVERRIDES[dateKey(date)] || regularTime;
       const item = document.createElement("div");
       item.className = "bus-time";
+      if (dateKey(date) === dateKey(now)) {
+        item.classList.add("is-today");
+        item.setAttribute("aria-current", "date");
+      }
       const label = document.createElement("span");
       label.textContent = day;
       const value = document.createElement("strong");
