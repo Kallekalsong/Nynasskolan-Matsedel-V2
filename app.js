@@ -143,12 +143,17 @@
       } else if (Array.isArray(day.meals) && day.meals.length) {
         const list = document.createElement("ul");
         list.className = "meal-list";
-        day.meals.forEach((meal, index) => {
+        // Skolmaten skickar normalt vegetariskt alternativ först och huvudrätten sist.
+        // Visa huvudrätten först så att etiketten alltid hamnar på rätt maträtt.
+        const meals = day.meals.length > 1
+          ? [day.meals[day.meals.length - 1], ...day.meals.slice(0, -1)]
+          : day.meals;
+        meals.forEach((meal, index) => {
           const item = document.createElement("li");
           item.className = "meal-option";
           const tag = document.createElement("span");
           tag.className = "meal-tag";
-          tag.textContent = index === 0 ? "Dagens rätt" : (index === 1 ? "Alternativ" : "Mer att välja på");
+          tag.textContent = index === 0 ? "Dagens rätt" : "Vegetariskt alternativ";
           const name = document.createElement("p");
           name.textContent = meal.name || "Meny saknas";
           item.append(tag, name);
