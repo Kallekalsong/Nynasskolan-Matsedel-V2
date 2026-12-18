@@ -598,8 +598,25 @@
     }));
     $("install-browser").addEventListener("change", renderInstallGuide);
     renderInstallGuide();
-    document.querySelectorAll("[data-close-install]").forEach((button) => button.addEventListener("click", () => $("install-help").close()));
-    $("install-help").addEventListener("click", (event) => { if (event.target === $("install-help")) $("install-help").close(); });
+    const closeInstallHelp = () => {
+      const dialog = $("install-help");
+      if (!dialog || !dialog.open) return;
+      const scrollX = window.scrollX;
+      const scrollY = window.scrollY;
+      // iOS browsers can retain focus/scroll from controls inside a modal.
+      // Blur before closing, then restore the document's scroll position.
+      if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+      dialog.close();
+      requestAnimationFrame(() => {
+        if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+        window.scrollTo(scrollX, scrollY);
+      });
+    };
+    document.querySelectorAll("[data-close-install]").forEach((button) => button.addEventListener("click", closeInstallHelp));
+    $("install-help").addEventListener("click", (event) => { if (event.target === $("install-help")) closeInstallHelp(); });
+    $("install-help").addEventListener("close", () => {
+      if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    });
     $("theme-select").addEventListener("change", saveSettings);
     $("theme-picker").addEventListener("click", (event) => {
       const choice = event.target.closest("[data-theme-choice]");
