@@ -808,3 +808,21 @@ body[data-theme="retro"] .day-card{background:linear-gradient(155deg,#fffbed 0%,
   .header-actions .icon-button { flex-basis: 34px; width: 34px; height: 34px; }
   .install-button { padding: 7px 8px; font-size: 9px; }
 }
+
+
+/* Keep the header actions above the floating mobile quick-navigation. */
+@media (max-width: 680px) {
+  .site-header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 120 !important;
+    overflow: visible !important;
+  }
+  .header-actions {
+    position: relative;
+    z-index: 3;
+  }
+  .main-nav {
+    z-index: 1 !important;
+  }
+}
