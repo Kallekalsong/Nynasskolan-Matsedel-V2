@@ -34,6 +34,7 @@ test("production entry loads menu, styles and script without runtime errors", as
 });
 
 test("Friday main and vegetarian meals are displayed in the correct order", async ({ page }) => {
+  await page.goto("/");
   const friday = page.locator(".day-card").filter({ hasText: "Fredag" });
   await expect(friday.locator(".meal-option").nth(0)).toContainText("Dagens rätt");
   await expect(friday.locator(".meal-option").nth(0)).toContainText("Kebabgryta med bulgur");
@@ -42,6 +43,7 @@ test("Friday main and vegetarian meals are displayed in the correct order", asyn
 });
 
 test("mobile navigation is a floating bottom bar, not a header overlay", async ({ page }) => {
+  await page.goto("/");
   await page.setViewportSize({ width: 390, height: 844 });
   const nav = page.locator(".main-nav");
   await expect(nav).toBeVisible();
