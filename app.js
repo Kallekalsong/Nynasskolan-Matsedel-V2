@@ -630,8 +630,23 @@
       $("font-size").value = "normal";
       saveSettings();
     });
+    const closeSettingsDialog = () => {
+      const dialog = $("settings-dialog");
+      if (!dialog || !dialog.open) return;
+      const scrollX = window.scrollX;
+      const scrollY = window.scrollY;
+      if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+      dialog.close();
+      requestAnimationFrame(() => {
+        if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+        window.scrollTo(scrollX, scrollY);
+      });
+    };
     $("settings-dialog").addEventListener("click", (event) => {
-      if (event.target === $("settings-dialog")) $("settings-dialog").close();
+      if (event.target === $("settings-dialog")) closeSettingsDialog();
+    });
+    $("settings-dialog").addEventListener("close", () => {
+      if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
     });
   }
 
