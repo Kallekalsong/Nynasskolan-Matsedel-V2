@@ -45,6 +45,15 @@ test("smart home greeting matches morning, school day, afternoon and evening", a
 });
 
 
+test("temporary Tuesday bus time applies only on December 22, 2026", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-12-22T10:00:00+01:00"));
+  await page.goto("/");
+  await expect(page.locator("#bus-alert-text")).toContainText("Nästa buss 11:30");
+  await page.clock.setFixedTime(new Date("2026-12-23T10:00:00+01:00"));
+  await page.reload();
+  await expect(page.locator("#bus-alert-text")).toContainText("Nästa buss 15:10");
+});
+
 test("Thursday today labels and bus content stay separated on narrow screens", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-12-17T14:00:00+01:00"));
   for (const width of [320, 360, 375, 390, 430, 768, 1366]) {
